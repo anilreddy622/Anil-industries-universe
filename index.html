@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>STARK INDUSTRIES | JARVIS</title>
+<title>STARK INDUSTRIES | JARVIS AI</title>
 
 <style>
 * {
@@ -21,7 +21,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* NAVBAR */
+/* NAVIGATION */
 
 header {
     position: sticky;
@@ -185,7 +185,7 @@ footer {
     line-height: 2;
 }
 
-/* JARVIS CHAT BUTTON */
+/* CHAT BUTTON */
 
 .chat-button {
     position: fixed;
@@ -218,9 +218,9 @@ footer {
     position: fixed;
     bottom: 110px;
     right: 25px;
-    width: 350px;
+    width: 380px;
     max-width: calc(100vw - 30px);
-    height: 450px;
+    height: 500px;
     background: #071522;
     border: 1px solid #00d9ff;
     border-radius: 15px;
@@ -249,12 +249,12 @@ footer {
     background: transparent;
     border: none;
     color: white;
-    font-size: 22px;
+    font-size: 25px;
     cursor: pointer;
 }
 
 .chat-messages {
-    height: 325px;
+    height: 375px;
     padding: 13px;
     overflow-y: auto;
 }
@@ -264,8 +264,9 @@ footer {
     margin: 9px 0;
     border-radius: 9px;
     font-size: 13px;
-    line-height: 1.6;
+    line-height: 1.7;
     overflow-wrap: anywhere;
+    white-space: pre-wrap;
 }
 
 .bot {
@@ -279,6 +280,12 @@ footer {
     color: white;
     text-align: right;
     margin-left: 25px;
+}
+
+.typing {
+    color: #00d9ff;
+    font-size: 12px;
+    padding: 8px;
 }
 
 .chat-input {
@@ -303,7 +310,7 @@ footer {
     background: #00d9ff;
     color: #00101a;
     border: none;
-    padding: 10px;
+    padding: 10px 15px;
     border-radius: 6px;
     cursor: pointer;
     font-weight: bold;
@@ -313,10 +320,9 @@ footer {
     background: white;
 }
 
-.typing {
-    color: #00d9ff;
-    font-size: 12px;
-    padding: 5px;
+.chat-input button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }
 
 /* MOBILE */
@@ -374,7 +380,6 @@ footer {
 <!-- HOME -->
 
 <div class="hero" id="home">
-
     <div class="hero-content">
 
         <small>GENIUS. BILLIONAIRE. INVENTOR.</small>
@@ -393,7 +398,6 @@ footer {
         </a>
 
     </div>
-
 </div>
 
 <!-- ABOUT -->
@@ -451,10 +455,12 @@ footer {
 
 </section>
 
+<!-- FOOTER -->
+
 <footer>
     <h3>STARK INDUSTRIES</h3>
     <p>Created by Anil ❤️</p>
-    <p>Fan-made Iron Man demo website.</p>
+    <p>Fan-made Iron Man website.</p>
 </footer>
 
 <!-- CHAT BUTTON -->
@@ -495,17 +501,36 @@ footer {
 
         <input type="text"
                id="userInput"
-               placeholder="Ask JARVIS..."
-               autocomplete="off"
-               onkeydown="if(event.key==='Enter') sendMessage()">
+               placeholder="Ask JARVIS anything..."
+               autocomplete="off">
 
-        <button onclick="sendMessage()">SEND</button>
+        <button id="sendButton" onclick="sendMessage()">
+            SEND
+        </button>
 
     </div>
 
 </div>
 
 <script>
+
+/* =================================
+   STARK INDUSTRIES - JARVIS AI
+================================= */
+
+/* IMPORTANT:
+   Replace this URL with your actual
+   Cloudflare Worker URL.
+*/
+
+const JARVIS_API =
+    "https://stark-jarvis-ai.reddyanil9989.workers.dev";
+
+/* CONVERSATION MEMORY */
+
+let conversationHistory = [];
+
+let isProcessing = false;
 
 /* OPEN AND CLOSE CHAT */
 
@@ -523,7 +548,7 @@ function toggleChat() {
     }
 }
 
-/* SAFE MESSAGE DISPLAY */
+/* DISPLAY MESSAGES */
 
 function addMessage(text, type) {
 
@@ -540,99 +565,168 @@ function addMessage(text, type) {
     messages.scrollTop = messages.scrollHeight;
 }
 
-/* JARVIS BRAIN - DEMO VERSION */
+/* SEND MESSAGE TO GEMINI AI */
 
-function getJarvisReply(question) {
-
-    const q = question.toLowerCase();
-
-    if (q.includes("hello") || q.includes("hi")) {
-        return "Hello Sir! JARVIS is online and ready to assist you.";
-    }
-
-    if (q.includes("your name") || q.includes("who are you")) {
-        return "I am J.A.R.V.I.S., Just A Rather Very Intelligent System.";
-    }
-
-    if (q.includes("iron man") || q.includes("tony stark")) {
-        return "Tony Stark is a genius inventor, billionaire and the legendary Iron Man!";
-    }
-
-    if (q.includes("creator") || q.includes("owner")) {
-        return "My website creator is Anil, Sir!";
-    }
-
-    if (q.includes("arc reactor")) {
-        return "The Arc Reactor is Tony Stark's iconic fictional energy technology.";
-    }
-
-    if (q.includes("stark industries")) {
-        return "Welcome to Stark Industries! Innovation is our mission.";
-    }
-
-    if (q.includes("technology")) {
-        return "Technology is the future, Sir. Tony Stark proved that innovation can change the world.";
-    }
-
-    if (q.includes("how are you")) {
-        return "All systems are functioning perfectly, Sir!";
-    }
-
-    if (q.includes("help")) {
-        return "Of course Sir! You can ask me about Iron Man, Tony Stark, Arc Reactor and Stark Industries.";
-    }
-
-    if (q.includes("bye")) {
-        return "Goodbye Sir! JARVIS will be here whenever you need me.";
-    }
-
-    if (q.includes("thank")) {
-        return "You're welcome, Sir. Always happy to assist!";
-    }
-
-    if (q.includes("marvel")) {
-        return "Marvel created an incredible universe of superheroes. Iron Man is one of its most iconic heroes!";
-    }
-
-    return "Interesting question, Sir! My current demo knowledge is limited. I am ready for a future AI upgrade.";
-}
-
-/* SEND MESSAGE */
-
-function sendMessage() {
+async function sendMessage() {
 
     const input = document.getElementById("userInput");
 
+    const sendButton = document.getElementById("sendButton");
+
     const question = input.value.trim();
 
-    if (!question) return;
+    if (!question || isProcessing) {
+        return;
+    }
+
+    if (question.length > 10000) {
+
+        addMessage(
+            "Sir, please keep your message shorter.",
+            "bot"
+        );
+
+        return;
+    }
+
+    if (
+        JARVIS_API === "YOUR_CLOUDFLARE_WORKER_URL"
+    ) {
+
+        addMessage(
+            "Sir, my AI backend URL has not been configured yet.",
+            "bot"
+        );
+
+        return;
+    }
+
+    /* SHOW USER MESSAGE */
 
     addMessage(question, "user");
 
     input.value = "";
 
+    isProcessing = true;
+
+    sendButton.disabled = true;
+
+    const messages = document.getElementById("messages");
+
     const typing = document.createElement("div");
 
     typing.className = "typing";
 
-    typing.textContent = "JARVIS is processing...";
-
-    const messages = document.getElementById("messages");
+    typing.textContent = "JARVIS is thinking, Sir...";
 
     messages.appendChild(typing);
 
     messages.scrollTop = messages.scrollHeight;
 
-    setTimeout(function() {
+    /* PREPARE CONVERSATION */
+
+    const updatedHistory = [
+        ...conversationHistory,
+        {
+            role: "user",
+            text: question
+        }
+    ].slice(-20);
+
+    try {
+
+        /* CONNECT TO CLOUDFLARE BACKEND */
+
+        const response = await fetch(JARVIS_API, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                history: updatedHistory
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error || "AI server connection failed."
+            );
+
+        }
+
+        if (!data.reply) {
+
+            throw new Error(
+                "JARVIS did not receive an AI response."
+            );
+
+        }
+
+        /* SAVE CONVERSATION */
+
+        conversationHistory = [
+            ...updatedHistory,
+            {
+                role: "model",
+                text: data.reply
+            }
+        ].slice(-20);
+
+        /* DISPLAY AI ANSWER */
 
         typing.remove();
 
-        const reply = getJarvisReply(question);
+        addMessage(data.reply, "bot");
 
-        addMessage(reply, "bot");
+    }
 
-    }, 600);
+    catch (error) {
+
+        typing.remove();
+
+        console.error("JARVIS ERROR:", error);
+
+        addMessage(
+            "I am experiencing a connection problem, Sir. " +
+            error.message,
+            "bot"
+        );
+
+    }
+
+    finally {
+
+        isProcessing = false;
+
+        sendButton.disabled = false;
+
+        input.focus();
+
+    }
+
 }
+
+/* ENTER KEY SUPPORT */
+
+document.getElementById("userInput")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            sendMessage();
+
+        }
+
+    });
 
 </script>
 
