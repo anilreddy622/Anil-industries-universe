@@ -5,7 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>STARK INDUSTRIES | JARVIS AI</title>
+<title>ANIL STARK | JARVIS AI</title>
+<meta name="theme-color" content="#050914">
+<meta name="description" content="ANIL STARK - Personal AI Universe">
 
 <style>
 * {
@@ -15,10 +17,123 @@
     scroll-behavior: smooth;
 }
 
+:root {
+    --blue: #00d9ff;
+    --gold: #ffc75e;
+    --dark: #050914;
+    --panel: rgba(9, 24, 43, .82);
+}
+
 body {
-    background: #05080e;
+    background: var(--dark);
     color: white;
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse at 50% 20%, #12314b55, transparent 55%),
+      radial-gradient(ellipse at 80% 80%, #064d6b22, transparent 50%);
+}
+
+a { -webkit-tap-highlight-color: transparent; }
+
+/* BACKGROUND */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, #ffffffaa 99%, transparent),
+      radial-gradient(2px 2px at 80% 30%, #00d9ff99 99%, transparent),
+      radial-gradient(1px 1px at 50% 70%, #ffffff88 99%, transparent),
+      radial-gradient(2px 2px at 25% 85%, #ffc75e88 99%, transparent);
+    background-size: 190px 190px;
+    animation: starMove 35s linear infinite;
+}
+
+@keyframes starMove {
+    to { background-position: 190px 190px; }
+}
+
+/* CINEMATIC INTRO */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background:
+      radial-gradient(circle at center, #102c48 0%, #050914 55%, #000 100%);
+    transition: opacity 1s, visibility 1s;
+}
+
+.intro.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-reactor {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 35px;
+    animation: introFloat 3s ease-in-out infinite;
+}
+
+.intro h1 {
+    font-size: clamp(40px, 9vw, 85px);
+    letter-spacing: 8px;
+    color: var(--gold);
+    text-shadow: 0 0 25px #ffc75e99;
+    animation: titleReveal 2s ease both;
+}
+
+.intro p {
+    color: var(--blue);
+    letter-spacing: 5px;
+    margin-top: 18px;
+    font-size: 12px;
+}
+
+.intro button {
+    margin-top: 45px;
+    padding: 16px 35px;
+    background: transparent;
+    border: 1px solid var(--blue);
+    color: white;
+    letter-spacing: 3px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #00d9ff33;
+    transition: .3s;
+}
+
+.intro button:hover {
+    background: var(--blue);
+    color: #00101a;
+    box-shadow: 0 0 35px var(--blue);
+}
+
+@keyframes introFloat {
+    50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+@keyframes titleReveal {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* NAVIGATION */
@@ -27,8 +142,9 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(3,8,15,.97);
-    border-bottom: 1px solid #a83b16;
+    background: rgba(3, 9, 19, .88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid #00d9ff44;
     padding: 20px 7%;
     display: flex;
     justify-content: space-between;
@@ -36,153 +152,295 @@ header {
 }
 
 .logo {
-    color: #ff5722;
-    font-size: 23px;
+    color: var(--gold);
+    font-size: 22px;
     font-weight: bold;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px #ffc75e55;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
 }
 
 nav a {
-    color: white;
+    color: #d7e9f5;
     text-decoration: none;
-    margin-left: 20px;
-    font-size: 13px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: .3s;
 }
 
 nav a:hover {
-    color: #ff5722;
+    color: var(--blue);
+    text-shadow: 0 0 15px var(--blue);
 }
 
 /* HERO */
 
 .hero {
-    min-height: 650px;
+    min-height: 700px;
     display: flex;
     align-items: center;
-    padding: 70px 8%;
-    background:
-    linear-gradient(90deg,#05080e 5%,rgba(0,0,0,.65),transparent),
-    url("iron-man.jpg") center/cover no-repeat;
+    justify-content: space-between;
+    padding: 80px 8%;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
 }
 
 .hero-content {
     max-width: 600px;
+    z-index: 2;
 }
 
 .hero small {
-    color: #ff5722;
+    color: var(--blue);
     letter-spacing: 5px;
     font-weight: bold;
 }
 
 .hero h1 {
-    font-size: clamp(45px,8vw,85px);
-    color: #ff5722;
+    font-size: clamp(48px, 8vw, 90px);
+    color: var(--gold);
     margin: 25px 0;
-    text-shadow: 0 0 25px #ff5722;
+    text-shadow: 0 0 30px #ffc75e55;
+    letter-spacing: 3px;
 }
 
 .hero p {
-    color: #ddd;
-    font-size: 18px;
-    line-height: 1.8;
+    color: #c2d2e2;
+    font-size: 17px;
+    line-height: 1.9;
 }
 
 .button {
     display: inline-block;
     margin-top: 30px;
-    padding: 15px 30px;
-    background: #ff5722;
-    color: white;
+    padding: 15px 28px;
+    background: linear-gradient(120deg, #00d9ff, #0875aa);
+    color: #00101a;
     text-decoration: none;
     font-weight: bold;
-    border-radius: 5px;
+    letter-spacing: 1px;
+    border-radius: 4px;
     transition: .3s;
+    box-shadow: 0 0 20px #00d9ff44;
 }
 
 .button:hover {
-    background: #ff8c42;
-    box-shadow: 0 0 20px #ff5722;
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px var(--blue);
+}
+
+/* 3D ARC REACTOR */
+
+.reactor-scene {
+    width: 340px;
+    height: 340px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    perspective: 1000px;
+    position: relative;
+}
+
+.reactor {
+    width: 250px;
+    height: 250px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    transform-style: preserve-3d;
+    animation: reactorFloat 5s ease-in-out infinite;
+}
+
+.reactor-core {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, #80efff 12%, #00b9ff 35%, #034f85 65%, #001525 100%);
+    box-shadow: 0 0 25px #00d9ff, 0 0 65px #00d9ff, inset 0 0 25px white;
+    z-index: 3;
+    animation: corePulse 2s infinite alternate;
+}
+
+.ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 7px solid transparent;
+    transform-style: preserve-3d;
+}
+
+.ring-one {
+    inset: 10px;
+    border-top-color: var(--gold);
+    border-bottom-color: var(--gold);
+    box-shadow: 0 0 20px #ffc75e66;
+    animation: spin 7s linear infinite;
+}
+
+.ring-two {
+    inset: 25px;
+    border-left-color: var(--blue);
+    border-right-color: var(--blue);
+    box-shadow: 0 0 20px #00d9ff88;
+    animation: spinReverse 5s linear infinite;
+}
+
+.ring-three {
+    inset: -5px;
+    border-top-color: #00d9ff;
+    border-bottom-color: #00d9ff;
+    transform: rotateX(65deg);
+    animation: spin 9s linear infinite;
+}
+
+.reactor::before,
+.reactor::after {
+    content: "";
+    position: absolute;
+    inset: 40px;
+    border: 2px solid #00d9ff99;
+    border-radius: 50%;
+    animation: spinReverse 12s linear infinite;
+}
+
+.reactor::after {
+    inset: -20px;
+    border-color: #ffc75e55;
+    transform: rotateX(70deg);
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+    to { transform: rotate(-360deg); }
+}
+
+@keyframes reactorFloat {
+    50% { transform: translateY(-12px) rotateY(12deg); }
+}
+
+@keyframes corePulse {
+    to { box-shadow: 0 0 50px #00d9ff, 0 0 100px #00d9ff; }
 }
 
 /* SECTIONS */
 
 section {
-    padding: 80px 8%;
+    padding: 90px 8%;
 }
 
 .title {
     text-align: center;
-    font-size: 38px;
-    color: #ff5722;
+    font-size: clamp(28px, 5vw, 42px);
+    color: var(--gold);
     margin-bottom: 35px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px #ffc75e44;
+}
+
+.about, .technology {
+    background: linear-gradient(135deg, #0b1929, #07101d);
+    border-top: 1px solid #00d9ff22;
+    border-bottom: 1px solid #00d9ff22;
 }
 
 .about {
     text-align: center;
-    background: #101010;
 }
 
-.about p {
-    max-width: 750px;
+.about p, .technology p {
+    max-width: 800px;
     margin: auto;
-    color: #ccc;
+    color: #c5d4e3;
     line-height: 2;
     font-size: 17px;
 }
 
-/* ARC REACTOR */
+/* HOLOGRAM CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 45px;
+}
+
+.card {
+    padding: 30px 22px;
+    text-align: center;
+    background: linear-gradient(145deg, #10243a, #07101c);
+    border: 1px solid #00d9ff55;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px #0008, inset 0 0 20px #00d9ff0a;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px) rotateX(4deg);
+    border-color: var(--gold);
+    box-shadow: 0 15px 35px #00d9ff22;
+}
+
+.card h3 {
+    color: var(--blue);
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.card p {
+    color: #aebfd0;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* REACTOR SECTION */
 
 .arc {
     text-align: center;
+    overflow: hidden;
 }
 
-.reactor {
-    width: 170px;
-    height: 170px;
-    margin: 35px auto;
-    border: 8px solid #ff5722;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #00d9ff;
-    font-size: 27px;
-    font-weight: bold;
-    box-shadow: 0 0 30px #00d9ff,
-                inset 0 0 30px #00d9ff;
-    animation: glow 2s infinite alternate;
+.arc .reactor-scene {
+    margin: 30px auto;
 }
 
-@keyframes glow {
-    from {
-        box-shadow: 0 0 15px #00d9ff;
-    }
-    to {
-        box-shadow: 0 0 50px #00d9ff;
-    }
+.arc > p {
+    color: #aabccc;
+    letter-spacing: 3px;
+    font-size: 13px;
 }
 
-/* JARVIS SECTION */
+/* TECHNOLOGY */
 
 .technology {
-    background: #101010;
     text-align: center;
 }
 
-.technology p {
-    color: #ccc;
-    line-height: 2;
+.technology .button {
+    margin-bottom: 10px;
 }
 
 /* FOOTER */
 
 footer {
-    padding: 35px;
+    padding: 40px 20px;
     text-align: center;
-    background: black;
-    color: #888;
+    background: #02060c;
+    color: #8295a8;
     line-height: 2;
+    border-top: 1px solid #00d9ff33;
+}
+
+footer h3 {
+    color: var(--gold);
+    letter-spacing: 4px;
 }
 
 /* CHAT BUTTON */
@@ -194,21 +452,19 @@ footer {
     width: 68px;
     height: 68px;
     border-radius: 50%;
-    border: 2px solid #00d9ff;
+    border: 2px solid var(--blue);
     background: #061522;
-    color: #00d9ff;
+    color: var(--blue);
     font-size: 23px;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 0 20px #00d9ff;
+    box-shadow: 0 0 20px var(--blue);
     z-index: 1000;
     animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
-    0% { box-shadow: 0 0 10px #00d9ff; }
-    50% { box-shadow: 0 0 30px #00d9ff; }
-    100% { box-shadow: 0 0 10px #00d9ff; }
+    50% { box-shadow: 0 0 35px var(--blue); }
 }
 
 /* CHAT WINDOW */
@@ -222,7 +478,7 @@ footer {
     max-width: calc(100vw - 30px);
     height: 500px;
     background: #071522;
-    border: 1px solid #00d9ff;
+    border: 1px solid var(--blue);
     border-radius: 15px;
     overflow: hidden;
     z-index: 999;
@@ -231,7 +487,7 @@ footer {
 
 .chat-header {
     background: #07334a;
-    color: #00d9ff;
+    color: var(--blue);
     padding: 18px;
     font-weight: bold;
     display: flex;
@@ -271,7 +527,7 @@ footer {
 
 .bot {
     background: #123047;
-    color: #00d9ff;
+    color: var(--blue);
     margin-right: 25px;
 }
 
@@ -283,7 +539,7 @@ footer {
 }
 
 .typing {
-    color: #00d9ff;
+    color: var(--blue);
     font-size: 12px;
     padding: 8px;
 }
@@ -300,24 +556,20 @@ footer {
     min-width: 0;
     padding: 12px;
     background: #102536;
-    border: 1px solid #00d9ff;
+    border: 1px solid var(--blue);
     color: white;
     border-radius: 6px;
     outline: none;
 }
 
 .chat-input button {
-    background: #00d9ff;
+    background: var(--blue);
     color: #00101a;
     border: none;
     padding: 10px 15px;
     border-radius: 6px;
     cursor: pointer;
     font-weight: bold;
-}
-
-.chat-input button:hover {
-    background: white;
 }
 
 .chat-input button:disabled {
@@ -327,27 +579,37 @@ footer {
 
 /* MOBILE */
 
-@media(max-width:650px) {
+@media(max-width:800px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 65px;
+    }
+
+    .reactor-scene {
+        width: 280px;
+        height: 280px;
+    }
+
+    .reactor {
+        transform: scale(.85);
+    }
+
     header {
         flex-direction: column;
         gap: 18px;
     }
 
     nav {
-        display: flex;
-        flex-wrap: wrap;
         justify-content: center;
-        gap: 12px;
+        gap: 14px;
     }
+}
 
-    nav a {
-        margin: 0;
-    }
-
-    .hero {
-        min-height: 520px;
-        background-position: 65% center;
-    }
+@media(max-width:650px) {
+    .hero { min-height: auto; padding: 65px 5%; }
+    .hero p { font-size: 15px; }
+    section { padding: 65px 5%; }
 
     .chat-box {
         right: 10px;
@@ -355,8 +617,13 @@ footer {
         width: calc(100% - 20px);
     }
 
-    section {
-        padding: 60px 5%;
+    .intro h1 { letter-spacing: 4px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
 }
 </style>
@@ -364,54 +631,95 @@ footer {
 
 <body>
 
+<div class="stars"></div>
+
+<!-- CINEMATIC INTRO -->
+
+<div class="intro" id="intro">
+
+    <div class="reactor-scene intro-reactor">
+        <div class="reactor">
+            <div class="ring ring-one"></div>
+            <div class="ring ring-two"></div>
+            <div class="ring ring-three"></div>
+            <div class="reactor-core"></div>
+        </div>
+    </div>
+
+    <h1>ANIL STARK</h1>
+
+    <p>THE FUTURE STARTS HERE</p>
+
+    <button onclick="enterWebsite()">
+        INITIALIZE SYSTEM
+    </button>
+
+</div>
+
 <!-- NAVIGATION -->
 
 <header>
-    <div class="logo">STARK INDUSTRIES</div>
+
+    <div class="logo">ANIL STARK</div>
 
     <nav>
         <a href="#home">HOME</a>
         <a href="#about">ABOUT</a>
         <a href="#reactor">ARC REACTOR</a>
+        <a href="#projects">PROJECTS</a>
         <a href="#jarvis">JARVIS</a>
     </nav>
+
 </header>
 
 <!-- HOME -->
 
 <div class="hero" id="home">
+
     <div class="hero-content">
 
-        <small>GENIUS. BILLIONAIRE. INVENTOR.</small>
+        <small>ARTIFICIAL INTELLIGENCE • INNOVATION</small>
 
-        <h1>I AM IRON MAN.</h1>
+        <h1>ANIL STARK</h1>
 
         <p>
-            Welcome to Tony Stark's world.
-            Explore advanced technology,
-            artificial intelligence and
-            the legendary Iron Man legacy.
+            Welcome to my universe.
+            Exploring the future through artificial
+            intelligence, advanced technology and
+            creative innovation.
         </p>
 
         <a href="#about" class="button">
-            EXPLORE STARK INDUSTRIES
+            EXPLORE MY UNIVERSE
         </a>
 
     </div>
+
+    <div class="reactor-scene">
+
+        <div class="reactor">
+            <div class="ring ring-one"></div>
+            <div class="ring ring-two"></div>
+            <div class="ring ring-three"></div>
+            <div class="reactor-core"></div>
+        </div>
+
+    </div>
+
 </div>
 
 <!-- ABOUT -->
 
 <section class="about" id="about">
 
-    <h2 class="title">TONY STARK</h2>
+    <h2 class="title">ABOUT ANIL STARK</h2>
 
     <p>
-        Tony Stark is the genius inventor
-        behind the legendary Iron Man armor.
-        From advanced artificial intelligence
-        to powerful engineering, he changed
-        the future of technology.
+        Welcome to my personal technology universe.
+        I am passionate about artificial intelligence,
+        software development, innovation and building
+        futuristic projects. This platform represents
+        my journey towards creating something extraordinary.
     </p>
 
 </section>
@@ -424,13 +732,54 @@ footer {
 
     <p>POWERING THE FUTURE</p>
 
-    <div class="reactor">
-        STARK
+    <div class="reactor-scene">
+
+        <div class="reactor">
+            <div class="ring ring-one"></div>
+            <div class="ring ring-two"></div>
+            <div class="ring ring-three"></div>
+            <div class="reactor-core"></div>
+        </div>
+
     </div>
 
-    <p style="color:#aaa">
-        ENERGY. INNOVATION. TECHNOLOGY.
-    </p>
+    <p>ENERGY • INNOVATION • TECHNOLOGY</p>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <h2 class="title">MY TECHNOLOGY UNIVERSE</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>J.A.R.V.I.S.</h3>
+            <p>
+                Personal artificial intelligence
+                assistant powered by Gemini AI.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>F.R.I.D.A.Y.</h3>
+            <p>
+                An intelligent digital assistant
+                concept for the next generation.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>AI INNOVATION</h3>
+            <p>
+                Exploring artificial intelligence,
+                coding and futuristic technology.
+            </p>
+        </div>
+
+    </div>
 
 </section>
 
@@ -440,17 +789,17 @@ footer {
 
     <h2 class="title">J.A.R.V.I.S.</h2>
 
-    <p>
-        JUST A RATHER VERY INTELLIGENT SYSTEM
-    </p>
+    <p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
 
     <p>
-        Your personal digital assistant
-        inspired by Tony Stark's technology.
+        Your personal AI assistant.
+        Ask questions, explore ideas and
+        experience intelligent conversations.
     </p>
 
-    <a href="#home" class="button">
-        BACK TO TOP
+    <a href="javascript:void(0)" class="button"
+       onclick="toggleChat()">
+        TALK TO JARVIS
     </a>
 
 </section>
@@ -458,9 +807,9 @@ footer {
 <!-- FOOTER -->
 
 <footer>
-    <h3>STARK INDUSTRIES</h3>
+    <h3>ANIL STARK</h3>
     <p>Created by Anil ❤️</p>
-    <p>Fan-made Iron Man website.</p>
+    <p>INNOVATION NEVER STOPS.</p>
 </footer>
 
 <!-- CHAT BUTTON -->
@@ -491,7 +840,7 @@ footer {
 
         <div class="message bot">
             Hello Sir! I am JARVIS.
-            Welcome to Stark Industries.
+            Welcome to Anil Stark Universe.
             How may I assist you today?
         </div>
 
@@ -514,14 +863,17 @@ footer {
 
 <script>
 
+/* CINEMATIC INTRO */
+
+function enterWebsite() {
+    document.getElementById("intro").classList.add("hide");
+}
+
 /* =================================
-   STARK INDUSTRIES - JARVIS AI
+   ANIL STARK - JARVIS AI
 ================================= */
 
-/* IMPORTANT:
-   Replace this URL with your actual
-   Cloudflare Worker URL.
-*/
+/* KEEPING YOUR ORIGINAL CLOUDFLARE URL */
 
 const JARVIS_API =
     "https://stark-jarvis-ai.reddyanil9989.workers.dev";
@@ -710,25 +1062,4 @@ async function sendMessage() {
         input.focus();
 
     }
-
-}
-
-/* ENTER KEY SUPPORT */
-
-document.getElementById("userInput")
-    .addEventListener("keydown", function(event) {
-
-        if (event.key === "Enter") {
-
-            event.preventDefault();
-
-            sendMessage();
-
-        }
-
-    });
-
-</script>
-
-</body>
-</html>
+    
