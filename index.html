@@ -4,8 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>STARK INDUSTRIES | Avengers Universe</title>
+<title>TONY STARK | IRON MAN</title>
 
 <style>
 * {
@@ -16,45 +15,39 @@
 }
 
 body {
-    background: #050914;
+    background: #070707;
     color: white;
     font-family: Arial, sans-serif;
 }
 
-/* NAVIGATION */
-
 header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(3,8,18,0.96);
-    border-bottom: 1px solid #123c57;
-    padding: 20px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 22px 7%;
+    background: #090909;
+    border-bottom: 1px solid #a83b16;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
 .logo {
-    font-size: 24px;
+    color: #ff5722;
+    font-size: 23px;
     font-weight: bold;
-    color: #00d9ff;
     letter-spacing: 2px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 22px;
-    font-size: 14px;
-    transition: .3s;
+    margin-left: 20px;
 }
 
 nav a:hover {
-    color: #00d9ff;
+    color: #ff5722;
 }
-
-/* HERO SECTION */
 
 .hero {
     min-height: 650px;
@@ -62,29 +55,28 @@ nav a:hover {
     align-items: center;
     padding: 70px 8%;
     background:
-    linear-gradient(90deg, #050914 5%, rgba(5,9,20,.8), rgba(5,9,20,.15)),
-    url("https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=1800") center/cover;
+    linear-gradient(90deg, #080808 5%, rgba(0,0,0,.65), transparent),
+    url("iron-man.jpg") center/cover;
 }
 
 .hero-content {
-    max-width: 650px;
+    max-width: 600px;
 }
 
 .hero small {
-    color: #00d9ff;
+    color: #ff5722;
     letter-spacing: 5px;
-    font-weight: bold;
 }
 
 .hero h1 {
     font-size: clamp(45px, 8vw, 85px);
-    color: #00d9ff;
+    color: #ff5722;
     margin: 25px 0;
-    text-shadow: 0 0 25px #00d9ff66;
+    text-shadow: 0 0 25px #ff5722;
 }
 
 .hero p {
-    color: #d1d9e6;
+    color: #ddd;
     font-size: 18px;
     line-height: 1.8;
 }
@@ -93,167 +85,95 @@ nav a:hover {
     display: inline-block;
     margin-top: 30px;
     padding: 15px 30px;
-    background: #00cfff;
-    color: #00101a;
+    background: #ff5722;
+    color: white;
     text-decoration: none;
     font-weight: bold;
     border-radius: 5px;
-    transition: .3s;
 }
-
-.button:hover {
-    background: white;
-    box-shadow: 0 0 25px #00d9ff;
-    transform: scale(1.05);
-}
-
-/* GENERAL SECTIONS */
 
 section {
-    padding: 85px 8%;
+    padding: 80px 8%;
 }
 
-.section-title {
+.title {
     text-align: center;
-    color: #00d9ff;
     font-size: 38px;
-    margin-bottom: 15px;
+    color: #ff5722;
+    margin-bottom: 35px;
 }
 
-.subtitle {
+.about {
     text-align: center;
-    color: #9eafc3;
-    margin-bottom: 45px;
+    background: #101010;
 }
 
-/* AVENGERS CARDS */
-
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
-}
-
-.card {
-    background: #101b2c;
-    border: 1px solid #1c3b55;
-    border-radius: 12px;
-    overflow: hidden;
-    transition: .4s;
-}
-
-.card:hover {
-    transform: translateY(-10px);
-    border-color: #00d9ff;
-    box-shadow: 0 0 25px #00d9ff44;
-}
-
-.card img {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-    display: block;
-}
-
-.card h3 {
-    text-align: center;
-    color: #00d9ff;
-    padding: 20px;
-    letter-spacing: 2px;
-}
-
-/* MOVIES */
-
-.movies {
-    background: #0c1423;
-}
-
-.movie-box {
-    max-width: 900px;
+.about p {
+    max-width: 750px;
     margin: auto;
+    color: #ccc;
+    line-height: 2;
+    font-size: 17px;
+}
+
+.arc {
     text-align: center;
 }
 
-.movie-box img {
-    width: 100%;
-    border-radius: 15px;
-    border: 1px solid #00d9ff;
-    margin-bottom: 25px;
+.reactor {
+    width: 170px;
+    height: 170px;
+    margin: 35px auto;
+    border: 8px solid #ff5722;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00d9ff;
+    font-size: 32px;
+    font-weight: bold;
+    box-shadow: 0 0 30px #00d9ff,
+                inset 0 0 30px #00d9ff;
+    animation: glow 2s infinite alternate;
 }
 
-.movie-box p {
-    color: #c1d0df;
-    line-height: 1.8;
+@keyframes glow {
+    from { box-shadow: 0 0 15px #00d9ff; }
+    to { box-shadow: 0 0 45px #00d9ff; }
 }
-
-/* TECHNOLOGY */
 
 .technology {
+    background: #101010;
     text-align: center;
 }
 
-.tech-card {
-    max-width: 800px;
-    margin: auto;
-    padding: 45px 25px;
-    background: linear-gradient(135deg, #10233a, #08101d);
-    border: 1px solid #00d9ff;
-    border-radius: 15px;
-    box-shadow: 0 0 25px #00d9ff22;
-}
-
-.tech-card h2 {
-    color: #00d9ff;
-    font-size: 40px;
-    margin-bottom: 20px;
-}
-
-.tech-card p {
-    color: #c5d5e5;
-    line-height: 1.8;
-}
-
-/* FOOTER */
-
-footer {
-    background: #02050b;
-    border-top: 1px solid #15334c;
-    text-align: center;
-    padding: 35px;
-    color: #8999ad;
+.technology p {
+    color: #ccc;
     line-height: 2;
 }
 
-/* MOBILE */
+footer {
+    padding: 35px;
+    text-align: center;
+    background: black;
+    color: #888;
+    line-height: 2;
+}
 
-@media(max-width: 700px) {
+@media(max-width:650px) {
     header {
         flex-direction: column;
         gap: 18px;
     }
 
-    nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-    }
-
     nav a {
-        margin: 0;
+        margin: 8px;
+        display: inline-block;
     }
 
     .hero {
         min-height: 520px;
-        background-position: center;
-    }
-
-    section {
-        padding: 60px 5%;
-    }
-
-    .section-title {
-        font-size: 30px;
+        background-position: 65% center;
     }
 }
 </style>
@@ -261,171 +181,94 @@ footer {
 
 <body>
 
-<!-- NAVIGATION -->
-
 <header>
     <div class="logo">STARK INDUSTRIES</div>
 
     <nav>
         <a href="#home">HOME</a>
-        <a href="#avengers">AVENGERS</a>
-        <a href="#movies">MOVIES</a>
-        <a href="#technology">TECHNOLOGY</a>
+        <a href="#about">ABOUT</a>
+        <a href="#reactor">ARC REACTOR</a>
+        <a href="#jarvis">JARVIS</a>
     </nav>
 </header>
 
-<!-- HERO -->
-
 <div class="hero" id="home">
+
     <div class="hero-content">
 
-        <small>WELCOME TO THE MARVEL UNIVERSE</small>
+        <small>GENIUS. BILLIONAIRE. INVENTOR.</small>
 
         <h1>I AM IRON MAN.</h1>
 
         <p>
-            Heroes are not born. They are built.
-            Explore the legendary Avengers universe,
-            discover powerful heroes and experience
-            the future of Stark Industries.
+            My name is Tony Stark.
+            I build technology, create the future
+            and protect the world.
+            Welcome to Stark Industries.
         </p>
 
-        <a href="#avengers" class="button">
-            EXPLORE AVENGERS
+        <a href="#about" class="button">
+            EXPLORE STARK INDUSTRIES
         </a>
 
     </div>
+
 </div>
 
-<!-- AVENGERS -->
+<section class="about" id="about">
 
-<section id="avengers">
+    <h2 class="title">TONY STARK</h2>
 
-    <h2 class="section-title">THE AVENGERS</h2>
-
-    <p class="subtitle">
-        Earth's Mightiest Heroes
+    <p>
+        Tony Stark is the genius inventor behind
+        the legendary Iron Man armor.
+        From advanced artificial intelligence
+        to powerful engineering,
+        he changed the future of technology.
     </p>
-
-    <div class="gallery">
-
-        <div class="card">
-            <img src="images/iron-man.jpg" alt="Iron Man">
-            <h3>IRON MAN</h3>
-        </div>
-
-        <div class="card">
-            <img src="images/captain-america.jpg" alt="Captain America">
-            <h3>CAPTAIN AMERICA</h3>
-        </div>
-
-        <div class="card">
-            <img src="images/thor.jpg" alt="Thor">
-            <h3>THOR</h3>
-        </div>
-
-        <div class="card">
-            <img src="images/hulk.jpg" alt="Hulk">
-            <h3>HULK</h3>
-        </div>
-
-        <div class="card">
-            <img src="images/spider-man.jpg" alt="Spider-Man">
-            <h3>SPIDER-MAN</h3>
-        </div>
-
-        <div class="card">
-            <img src="images/doctor-strange.jpg" alt="Doctor Strange">
-            <h3>DOCTOR STRANGE</h3>
-        </div>
-
-        <div class="card">
-            <img src="images/loki.jpg" alt="Loki">
-            <h3>LOKI</h3>
-        </div>
-
-        <div class="card">
-            <img src="images/black-panther.jpg" alt="Black Panther">
-            <h3>BLACK PANTHER</h3>
-        </div>
-
-    </div>
 
 </section>
 
-<!-- MOVIES -->
+<section class="arc" id="reactor">
 
-<section class="movies" id="movies">
+    <h2 class="title">ARC REACTOR</h2>
 
-    <h2 class="section-title">MARVEL MOVIES</h2>
+    <p>POWERING THE FUTURE</p>
 
-    <p class="subtitle">
-        The Stories That Changed The Universe
-    </p>
-
-    <div class="movie-box">
-
-        <img src="images/avengers-team.jpg"
-             alt="Avengers Team">
-
-        <p>
-            From Iron Man to Avengers Endgame,
-            explore the unforgettable stories,
-            legendary battles and heroes of the
-            Marvel Cinematic Universe.
-        </p>
-
+    <div class="reactor">
+        STARK
     </div>
+
+    <p style="color:#aaa">
+        Energy. Innovation. Technology.
+    </p>
 
 </section>
 
-<!-- STARK TECHNOLOGY -->
+<section class="technology" id="jarvis">
 
-<section class="technology" id="technology">
+    <h2 class="title">J.A.R.V.I.S.</h2>
 
-    <h2 class="section-title">STARK TECHNOLOGY</h2>
-
-    <p class="subtitle">
-        The Future Begins Here
+    <p>
+        JUST A RATHER VERY INTELLIGENT SYSTEM
     </p>
 
-    <div class="tech-card">
+    <p>
+        Welcome to Tony Stark's artificial
+        intelligence technology lab.
+    </p>
 
-        <h2>J.A.R.V.I.S.</h2>
-
-        <p>
-            Just A Rather Very Intelligent System.
-        </p>
-
-        <p>
-            Welcome to Tony Stark's world of
-            artificial intelligence, advanced
-            technology and innovation.
-        </p>
-
-        <a href="#home" class="button">
-            BACK TO TOP
-        </a>
-
-    </div>
+    <a href="#home" class="button">
+        BACK TO TOP
+    </a>
 
 </section>
-
-<!-- FOOTER -->
 
 <footer>
-
     <h3>STARK INDUSTRIES</h3>
-
-    <p>AVENGERS UNIVERSE</p>
-
-    <p>Fan-made demo website. Not affiliated with Marvel.</p>
-
-    <p>Created with ❤️ by Anil</p>
-
+    <p>Created by Anil ❤️</p>
+    <p>Fan-made Iron Man demo website.</p>
 </footer>
 
 </body>
 </html>
-
- 
