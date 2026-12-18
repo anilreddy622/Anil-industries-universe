@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stark Industries | Avengers Universe</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #070b14;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: rgba(5,10,20,0.95);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #18334d;
+}
+
+.logo {
+    color: #00d9ff;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #00d9ff;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background:
+    linear-gradient(90deg, #070b14 10%, rgba(7,11,20,.8), transparent),
+    url("images/iron-man.jpg") center/cover;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    color: #00d9ff;
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #d0d9e5;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 25px;
+    background: #00c8ef;
+    color: #06101a;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    color: #00d9ff;
+    font-size: 35px;
+    margin-bottom: 35px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #111b2b;
+    border: 1px solid #20364e;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    border-color: #00d9ff;
+    box-shadow: 0 0 22px #00d9ff44;
+}
+
+.card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 18px;
+    color: #00d9ff;
+}
+
+.movies {
+    background: #0d1523;
+    text-align: center;
+}
+
+.movie-banner {
+    width: 100%;
+    max-width: 850px;
+    border-radius: 12px;
+    margin: 15px auto;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #9aabba;
+    background: #05080e;
+}
+
+@media(max-width:650px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    nav a {
+        margin: 7px;
+        display: inline-block;
+    }
+    .hero {
+        min-height: 480px;
+        background-position: 65% center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">STARK INDUSTRIES</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#avengers">Avengers</a>
+        <a href="#movies">Movies</a>
+        <a href="#technology">Technology</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <p>WELCOME TO THE MARVEL UNIVERSE</p>
+        <h1>I AM IRON MAN.</h1>
+        <p>
+            Heroes are made by their actions.
+            Explore the legendary Avengers,
+            their stories and Stark technology.
+        </p>
+        <a href="#avengers" class="btn">EXPLORE AVENGERS</a>
+    </div>
+</div>
+
+<section id="avengers">
+    <h2 class="section-title">THE AVENGERS</h2>
+
+    <div class="gallery">
+
+        <div class="card">
+            <img src="images/iron-man.jpg" alt="Iron Man">
+            <h3>IRON MAN</h3>
+        </div>
+
+        <div class="card">
+            <img src="images/captain-america.jpg" alt="Captain America">
+            <h3>CAPTAIN AMERICA</h3>
+        </div>
+
+        <div class="card">
+            <img src="images/thor.jpg" alt="Thor">
+            <h3>THOR</h3>
+        </div>
+
+        <div class="card">
+            <img src="images/hulk.jpg" alt="Hulk">
+            <h3>HULK</h3>
+        </div>
+
+        <div class="card">
+            <img src="images/spider-man.jpg" alt="Spider-Man">
+            <h3>SPIDER-MAN</h3>
+        </div>
+
+        <div class="card">
+            <img src="images/doctor-strange.jpg" alt="Doctor Strange">
+            <h3>DOCTOR STRANGE</h3>
+        </div>
+
+    </div>
+</section>
+
+<section class="movies" id="movies">
+    <h2 class="section-title">MARVEL UNIVERSE</h2>
+    <img class="movie-banner"
+         src="images/avengers-team.jpg"
+         alt="Avengers team">
+    <p>ONE TEAM. ONE UNIVERSE. ENDLESS POSSIBILITIES.</p>
+</section>
+
+<section id="technology">
+    <h2 class="section-title">STARK TECHNOLOGY</h2>
+    <div class="card" style="padding:35px;text-align:center">
+        <h2 style="color:#00d9ff">J.A.R.V.I.S.</h2>
+        <p style="margin-top:15px">
+            Just A Rather Very Intelligent System.
+        </p>
+        <p style="margin-top:10px">
+            Welcome to the future of technology.
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>STARK INDUSTRIES | AVENGERS UNIVERSE</p>
+    <p>Fan-made demo website. Not affiliated with Marvel.</p>
+</footer>
+
+</body>
+</html>
