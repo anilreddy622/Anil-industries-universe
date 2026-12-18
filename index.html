@@ -4,1062 +4,362 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>ANIL STARK | JARVIS AI</title>
-<meta name="theme-color" content="#050914">
-<meta name="description" content="ANIL STARK - Personal AI Universe">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{--blue:#00d9ff;--gold:#ffc75e;--dark:#050914}
+body{background:var(--dark);color:white;font-family:Arial,sans-serif;overflow-x:hidden}
+.stars{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 20%,#12314b55,transparent 60%);pointer-events:none}
 
-:root {
-    --blue: #00d9ff;
-    --gold: #ffc75e;
-    --dark: #050914;
-    --panel: rgba(9, 24, 43, .82);
-}
+/* INTRO */
+.intro{position:fixed;inset:0;z-index:5000;background:#050914;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:1s}
+.intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro h1{font-size:clamp(40px,9vw,80px);color:var(--gold);letter-spacing:6px;text-shadow:0 0 25px var(--gold)}
+.intro p{color:var(--blue);letter-spacing:5px;margin-top:15px}
+.intro button{margin-top:35px;padding:15px 30px;background:transparent;border:1px solid var(--blue);color:white;cursor:pointer;letter-spacing:2px}
 
-body {
-    background: var(--dark);
-    color: white;
-    font-family: Arial, sans-serif;
-    overflow-x: hidden;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    background:
-      radial-gradient(ellipse at 50% 20%, #12314b55, transparent 55%),
-      radial-gradient(ellipse at 80% 80%, #064d6b22, transparent 50%);
-}
-
-a { -webkit-tap-highlight-color: transparent; }
-
-/* BACKGROUND */
-
-.stars {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      radial-gradient(1px 1px at 10% 20%, #ffffffaa 99%, transparent),
-      radial-gradient(2px 2px at 80% 30%, #00d9ff99 99%, transparent),
-      radial-gradient(1px 1px at 50% 70%, #ffffff88 99%, transparent),
-      radial-gradient(2px 2px at 25% 85%, #ffc75e88 99%, transparent);
-    background-size: 190px 190px;
-    animation: starMove 35s linear infinite;
-}
-
-@keyframes starMove {
-    to { background-position: 190px 190px; }
-}
-
-/* CINEMATIC INTRO */
-
-.intro {
-    position: fixed;
-    inset: 0;
-    z-index: 5000;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 20px;
-    background:
-      radial-gradient(circle at center, #102c48 0%, #050914 55%, #000 100%);
-    transition: opacity 1s, visibility 1s;
-}
-
-.intro.hide {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.intro-reactor {
-    width: 150px;
-    height: 150px;
-    margin-bottom: 35px;
-    animation: introFloat 3s ease-in-out infinite;
-}
-
-.intro h1 {
-    font-size: clamp(40px, 9vw, 85px);
-    letter-spacing: 8px;
-    color: var(--gold);
-    text-shadow: 0 0 25px #ffc75e99;
-    animation: titleReveal 2s ease both;
-}
-
-.intro p {
-    color: var(--blue);
-    letter-spacing: 5px;
-    margin-top: 18px;
-    font-size: 12px;
-}
-
-.intro button {
-    margin-top: 45px;
-    padding: 16px 35px;
-    background: transparent;
-    border: 1px solid var(--blue);
-    color: white;
-    letter-spacing: 3px;
-    cursor: pointer;
-    box-shadow: 0 0 20px #00d9ff33;
-    transition: .3s;
-}
-
-.intro button:hover {
-    background: var(--blue);
-    color: #00101a;
-    box-shadow: 0 0 35px var(--blue);
-}
-
-@keyframes introFloat {
-    50% { transform: translateY(-12px) rotate(8deg); }
-}
-
-@keyframes titleReveal {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* NAVIGATION */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(3, 9, 19, .88);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid #00d9ff44;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    color: var(--gold);
-    font-size: 22px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    text-shadow: 0 0 15px #ffc75e55;
-}
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-}
-
-nav a {
-    color: #d7e9f5;
-    text-decoration: none;
-    font-size: 12px;
-    letter-spacing: 1px;
-    transition: .3s;
-}
-
-nav a:hover {
-    color: var(--blue);
-    text-shadow: 0 0 15px var(--blue);
-}
+/* NAV */
+header{position:sticky;top:0;z-index:100;background:#030913ee;backdrop-filter:blur(15px);border-bottom:1px solid #00d9ff55;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{color:var(--gold);font-size:22px;font-weight:bold;letter-spacing:3px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:12px}
+nav a:hover{color:var(--blue)}
 
 /* HERO */
+.hero{min-height:650px;padding:70px 8%;display:flex;align-items:center;justify-content:space-between;gap:35px}
+.hero-content{max-width:600px}
+.hero small{color:var(--blue);letter-spacing:4px}
+.hero h1{font-size:clamp(45px,8vw,85px);color:var(--gold);margin:25px 0;text-shadow:0 0 25px #ffc75e66}
+.hero p{color:#ccc;line-height:1.9;font-size:17px}
+.button{display:inline-block;margin-top:25px;padding:15px 25px;background:var(--blue);color:#00101a;text-decoration:none;font-weight:bold;border-radius:4px}
 
-.hero {
-    min-height: 700px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 80px 8%;
-    gap: 40px;
-    position: relative;
-    overflow: hidden;
-}
-
-.hero-content {
-    max-width: 600px;
-    z-index: 2;
-}
-
-.hero small {
-    color: var(--blue);
-    letter-spacing: 5px;
-    font-weight: bold;
-}
-
-.hero h1 {
-    font-size: clamp(48px, 8vw, 90px);
-    color: var(--gold);
-    margin: 25px 0;
-    text-shadow: 0 0 30px #ffc75e55;
-    letter-spacing: 3px;
-}
-
-.hero p {
-    color: #c2d2e2;
-    font-size: 17px;
-    line-height: 1.9;
-}
-
-.button {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 15px 28px;
-    background: linear-gradient(120deg, #00d9ff, #0875aa);
-    color: #00101a;
-    text-decoration: none;
-    font-weight: bold;
-    letter-spacing: 1px;
-    border-radius: 4px;
-    transition: .3s;
-    box-shadow: 0 0 20px #00d9ff44;
-}
-
-.button:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 35px var(--blue);
-}
-
-/* 3D ARC REACTOR */
-
-.reactor-scene {
-    width: 340px;
-    height: 340px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    perspective: 1000px;
-    position: relative;
-}
-
-.reactor {
-    width: 250px;
-    height: 250px;
-    position: relative;
-    display: grid;
-    place-items: center;
-    transform-style: preserve-3d;
-    animation: reactorFloat 5s ease-in-out infinite;
-}
-
-.reactor-core {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #fff 0%, #80efff 12%, #00b9ff 35%, #034f85 65%, #001525 100%);
-    box-shadow: 0 0 25px #00d9ff, 0 0 65px #00d9ff, inset 0 0 25px white;
-    z-index: 3;
-    animation: corePulse 2s infinite alternate;
-}
-
-.ring {
-    position: absolute;
-    border-radius: 50%;
-    border: 7px solid transparent;
-    transform-style: preserve-3d;
-}
-
-.ring-one {
-    inset: 10px;
-    border-top-color: var(--gold);
-    border-bottom-color: var(--gold);
-    box-shadow: 0 0 20px #ffc75e66;
-    animation: spin 7s linear infinite;
-}
-
-.ring-two {
-    inset: 25px;
-    border-left-color: var(--blue);
-    border-right-color: var(--blue);
-    box-shadow: 0 0 20px #00d9ff88;
-    animation: spinReverse 5s linear infinite;
-}
-
-.ring-three {
-    inset: -5px;
-    border-top-color: #00d9ff;
-    border-bottom-color: #00d9ff;
-    transform: rotateX(65deg);
-    animation: spin 9s linear infinite;
-}
-
-.reactor::before,
-.reactor::after {
-    content: "";
-    position: absolute;
-    inset: 40px;
-    border: 2px solid #00d9ff99;
-    border-radius: 50%;
-    animation: spinReverse 12s linear infinite;
-}
-
-.reactor::after {
-    inset: -20px;
-    border-color: #ffc75e55;
-    transform: rotateX(70deg);
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-@keyframes spinReverse {
-    to { transform: rotate(-360deg); }
-}
-
-@keyframes reactorFloat {
-    50% { transform: translateY(-12px) rotateY(12deg); }
-}
-
-@keyframes corePulse {
-    to { box-shadow: 0 0 50px #00d9ff, 0 0 100px #00d9ff; }
-}
+/* 3D REACTOR */
+.reactor-scene{width:300px;height:300px;flex-shrink:0;display:grid;place-items:center;perspective:1000px}
+.reactor{width:220px;height:220px;position:relative;display:grid;place-items:center;animation:float 4s infinite ease-in-out}
+.core{width:85px;height:85px;border-radius:50%;background:radial-gradient(circle,white,#00d9ff,#034f85);box-shadow:0 0 30px var(--blue),0 0 70px var(--blue);z-index:3;animation:pulse 2s infinite alternate}
+.ring{position:absolute;border:6px solid transparent;border-radius:50%}
+.r1{inset:10px;border-top-color:var(--gold);border-bottom-color:var(--gold);animation:spin 7s linear infinite}
+.r2{inset:28px;border-left-color:var(--blue);border-right-color:var(--blue);animation:reverse 5s linear infinite}
+.r3{inset:-10px;border-top-color:var(--blue);border-bottom-color:var(--blue);transform:rotateX(60deg);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes reverse{to{transform:rotate(-360deg)}}
+@keyframes float{50%{transform:translateY(-12px) rotateY(10deg)}}
+@keyframes pulse{to{box-shadow:0 0 60px var(--blue),0 0 100px var(--blue)}}
 
 /* SECTIONS */
+section{padding:80px 8%}
+.title{text-align:center;font-size:36px;color:var(--gold);margin-bottom:30px;letter-spacing:3px}
+.about,.technology{background:#0b1929;text-align:center}
+.about p,.technology p{max-width:800px;margin:auto;color:#ccc;line-height:2;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:40px}
+.card{padding:30px;background:linear-gradient(145deg,#10243a,#07101c);border:1px solid #00d9ff55;border-radius:12px;text-align:center;transition:.3s}
+.card:hover{transform:translateY(-10px);border-color:var(--gold)}
+.card h3{color:var(--blue);margin-bottom:15px}
+.card p{color:#ccc;line-height:1.7;font-size:14px}
+.arc{text-align:center}
+.arc .reactor-scene{margin:25px auto}
+footer{text-align:center;background:#02060c;padding:35px;color:#aaa;line-height:2}
+footer h3{color:var(--gold);letter-spacing:3px}
 
-section {
-    padding: 90px 8%;
+/* ALWAYS VISIBLE CHAT BUTTON */
+.chat-button{
+ position:fixed!important;
+ display:flex!important;
+ align-items:center;
+ justify-content:center;
+ bottom:22px!important;
+ right:22px!important;
+ width:70px!important;
+ height:70px!important;
+ border-radius:50%;
+ border:2px solid var(--blue);
+ background:#061522;
+ color:var(--blue);
+ font-size:25px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 0 20px var(--blue);
+ z-index:999999!important;
+ animation:chatPulse 2s infinite;
 }
-
-.title {
-    text-align: center;
-    font-size: clamp(28px, 5vw, 42px);
-    color: var(--gold);
-    margin-bottom: 35px;
-    letter-spacing: 3px;
-    text-shadow: 0 0 20px #ffc75e44;
-}
-
-.about, .technology {
-    background: linear-gradient(135deg, #0b1929, #07101d);
-    border-top: 1px solid #00d9ff22;
-    border-bottom: 1px solid #00d9ff22;
-}
-
-.about {
-    text-align: center;
-}
-
-.about p, .technology p {
-    max-width: 800px;
-    margin: auto;
-    color: #c5d4e3;
-    line-height: 2;
-    font-size: 17px;
-}
-
-/* HOLOGRAM CARDS */
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
-    margin-top: 45px;
-}
-
-.card {
-    padding: 30px 22px;
-    text-align: center;
-    background: linear-gradient(145deg, #10243a, #07101c);
-    border: 1px solid #00d9ff55;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px #0008, inset 0 0 20px #00d9ff0a;
-    transition: .4s;
-}
-
-.card:hover {
-    transform: translateY(-10px) rotateX(4deg);
-    border-color: var(--gold);
-    box-shadow: 0 15px 35px #00d9ff22;
-}
-
-.card h3 {
-    color: var(--blue);
-    margin-bottom: 15px;
-    letter-spacing: 2px;
-}
-
-.card p {
-    color: #aebfd0;
-    line-height: 1.7;
-    font-size: 14px;
-}
-
-/* REACTOR SECTION */
-
-.arc {
-    text-align: center;
-    overflow: hidden;
-}
-
-.arc .reactor-scene {
-    margin: 30px auto;
-}
-
-.arc > p {
-    color: #aabccc;
-    letter-spacing: 3px;
-    font-size: 13px;
-}
-
-/* TECHNOLOGY */
-
-.technology {
-    text-align: center;
-}
-
-.technology .button {
-    margin-bottom: 10px;
-}
-
-/* FOOTER */
-
-footer {
-    padding: 40px 20px;
-    text-align: center;
-    background: #02060c;
-    color: #8295a8;
-    line-height: 2;
-    border-top: 1px solid #00d9ff33;
-}
-
-footer h3 {
-    color: var(--gold);
-    letter-spacing: 4px;
-}
-
-/* CHAT BUTTON */
-
-.chat-button {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    width: 68px;
-    height: 68px;
-    border-radius: 50%;
-    border: 2px solid var(--blue);
-    background: #061522;
-    color: var(--blue);
-    font-size: 23px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 0 20px var(--blue);
-    z-index: 1000;
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    50% { box-shadow: 0 0 35px var(--blue); }
-}
+@keyframes chatPulse{50%{box-shadow:0 0 40px var(--blue)}}
 
 /* CHAT WINDOW */
-
-.chat-box {
-    display: none;
-    position: fixed;
-    bottom: 110px;
-    right: 25px;
-    width: 380px;
-    max-width: calc(100vw - 30px);
-    height: 500px;
-    background: #071522;
-    border: 1px solid var(--blue);
-    border-radius: 15px;
-    overflow: hidden;
-    z-index: 999;
-    box-shadow: 0 0 30px #00d9ff55;
+.chat-box{
+ display:none;
+ position:fixed!important;
+ bottom:105px!important;
+ right:20px!important;
+ width:380px;
+ max-width:calc(100vw - 30px);
+ height:500px;
+ background:#071522;
+ border:1px solid var(--blue);
+ border-radius:15px;
+ overflow:hidden;
+ z-index:999998!important;
+ box-shadow:0 0 35px #00d9ff66;
 }
-
-.chat-header {
-    background: #07334a;
-    color: var(--blue);
-    padding: 18px;
-    font-weight: bold;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.chat-header{
+ background:#07334a;
+ color:var(--blue);
+ padding:17px;
+ font-weight:bold;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
 }
+.status{color:#00ff99;font-size:11px;margin-top:5px}
+.close-chat{background:transparent;border:0;color:white;font-size:26px;cursor:pointer}
+.chat-messages{height:375px;padding:13px;overflow-y:auto}
+.message{padding:11px;margin:9px 0;border-radius:9px;font-size:13px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+.bot{background:#123047;color:var(--blue);margin-right:20px}
+.user{background:#174c60;color:white;text-align:right;margin-left:20px}
+.typing{color:var(--blue);font-size:12px;padding:8px}
+.chat-input{display:flex;gap:6px;padding:10px;border-top:1px solid #16415a}
+.chat-input input{flex:1;min-width:0;padding:12px;background:#102536;border:1px solid var(--blue);color:white;border-radius:6px;outline:none}
+.chat-input button{background:var(--blue);color:#00101a;border:0;padding:10px 14px;border-radius:6px;font-weight:bold;cursor:pointer}
+.chat-input button:disabled{opacity:.5;cursor:not-allowed}
 
-.status {
-    font-size: 10px;
-    color: #00ff99;
-    margin-top: 5px;
+@media(max-width:800px){
+ header{flex-direction:column;gap:15px}
+ nav{justify-content:center}
+ .hero{flex-direction:column;text-align:center;padding:65px 5%}
+ .reactor-scene{width:260px;height:260px}
+ section{padding:60px 5%}
 }
-
-.close-chat {
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 25px;
-    cursor: pointer;
-}
-
-.chat-messages {
-    height: 375px;
-    padding: 13px;
-    overflow-y: auto;
-}
-
-.message {
-    padding: 11px;
-    margin: 9px 0;
-    border-radius: 9px;
-    font-size: 13px;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
-}
-
-.bot {
-    background: #123047;
-    color: var(--blue);
-    margin-right: 25px;
-}
-
-.user {
-    background: #174c60;
-    color: white;
-    text-align: right;
-    margin-left: 25px;
-}
-
-.typing {
-    color: var(--blue);
-    font-size: 12px;
-    padding: 8px;
-}
-
-.chat-input {
-    display: flex;
-    padding: 10px;
-    gap: 6px;
-    border-top: 1px solid #16415a;
-}
-
-.chat-input input {
-    flex: 1;
-    min-width: 0;
-    padding: 12px;
-    background: #102536;
-    border: 1px solid var(--blue);
-    color: white;
-    border-radius: 6px;
-    outline: none;
-}
-
-.chat-input button {
-    background: var(--blue);
-    color: #00101a;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.chat-input button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-}
-
-/* MOBILE */
-
-@media(max-width:800px) {
-    .hero {
-        flex-direction: column;
-        text-align: center;
-        padding-top: 65px;
-    }
-
-    .reactor-scene {
-        width: 280px;
-        height: 280px;
-    }
-
-    .reactor {
-        transform: scale(.85);
-    }
-
-    header {
-        flex-direction: column;
-        gap: 18px;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 14px;
-    }
-}
-
-@media(max-width:650px) {
-    .hero { min-height: auto; padding: 65px 5%; }
-    .hero p { font-size: 15px; }
-    section { padding: 65px 5%; }
-
-    .chat-box {
-        right: 10px;
-        bottom: 95px;
-        width: calc(100% - 20px);
-    }
-
-    .intro h1 { letter-spacing: 4px; }
-}
-
-@media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        scroll-behavior: auto !important;
-    }
+@media(max-width:450px){
+ .chat-box{right:10px!important;bottom:100px!important;width:calc(100vw - 20px);height:480px}
+ .chat-messages{height:355px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="stars"></div>
 
-<!-- CINEMATIC INTRO -->
-
+<!-- INTRO -->
 <div class="intro" id="intro">
-
-    <div class="reactor-scene intro-reactor">
-        <div class="reactor">
-            <div class="ring ring-one"></div>
-            <div class="ring ring-two"></div>
-            <div class="ring ring-three"></div>
-            <div class="reactor-core"></div>
-        </div>
-    </div>
-
-    <h1>ANIL STARK</h1>
-
-    <p>THE FUTURE STARTS HERE</p>
-
-    <button onclick="enterWebsite()">
-        INITIALIZE SYSTEM
-    </button>
-
+ <div class="reactor-scene">
+  <div class="reactor">
+   <div class="ring r1"></div>
+   <div class="ring r2"></div>
+   <div class="ring r3"></div>
+   <div class="core"></div>
+  </div>
+ </div>
+ <h1>ANIL STARK</h1>
+ <p>THE FUTURE STARTS HERE</p>
+ <button onclick="enterWebsite()">INITIALIZE SYSTEM</button>
 </div>
 
 <!-- NAVIGATION -->
-
 <header>
-
-    <div class="logo">ANIL STARK</div>
-
-    <nav>
-        <a href="#home">HOME</a>
-        <a href="#about">ABOUT</a>
-        <a href="#reactor">ARC REACTOR</a>
-        <a href="#projects">PROJECTS</a>
-        <a href="#jarvis">JARVIS</a>
-    </nav>
-
+ <div class="logo">ANIL STARK</div>
+ <nav>
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT</a>
+  <a href="#reactor">REACTOR</a>
+  <a href="#projects">PROJECTS</a>
+  <a href="#jarvis">JARVIS</a>
+ </nav>
 </header>
 
 <!-- HOME -->
-
 <div class="hero" id="home">
-
-    <div class="hero-content">
-
-        <small>ARTIFICIAL INTELLIGENCE • INNOVATION</small>
-
-        <h1>ANIL STARK</h1>
-
-        <p>
-            Welcome to my universe.
-            Exploring the future through artificial
-            intelligence, advanced technology and
-            creative innovation.
-        </p>
-
-        <a href="#about" class="button">
-            EXPLORE MY UNIVERSE
-        </a>
-
-    </div>
-
-    <div class="reactor-scene">
-
-        <div class="reactor">
-            <div class="ring ring-one"></div>
-            <div class="ring ring-two"></div>
-            <div class="ring ring-three"></div>
-            <div class="reactor-core"></div>
-        </div>
-
-    </div>
-
+ <div class="hero-content">
+  <small>ARTIFICIAL INTELLIGENCE • INNOVATION</small>
+  <h1>ANIL STARK</h1>
+  <p>Welcome to my universe. Exploring the future through artificial intelligence, advanced technology and creative innovation.</p>
+  <a href="#about" class="button">EXPLORE MY UNIVERSE</a>
+ </div>
+ <div class="reactor-scene">
+  <div class="reactor">
+   <div class="ring r1"></div>
+   <div class="ring r2"></div>
+   <div class="ring r3"></div>
+   <div class="core"></div>
+  </div>
+ </div>
 </div>
 
 <!-- ABOUT -->
-
 <section class="about" id="about">
-
-    <h2 class="title">ABOUT ANIL STARK</h2>
-
-    <p>
-        Welcome to my personal technology universe.
-        I am passionate about artificial intelligence,
-        software development, innovation and building
-        futuristic projects. This platform represents
-        my journey towards creating something extraordinary.
-    </p>
-
+ <h2 class="title">ABOUT ANIL STARK</h2>
+ <p>Welcome to my personal technology universe. I am passionate about artificial intelligence, software development, innovation and building futuristic projects. This platform represents my journey towards creating something extraordinary.</p>
 </section>
 
-<!-- ARC REACTOR -->
-
+<!-- REACTOR -->
 <section class="arc" id="reactor">
-
-    <h2 class="title">ARC REACTOR</h2>
-
-    <p>POWERING THE FUTURE</p>
-
-    <div class="reactor-scene">
-
-        <div class="reactor">
-            <div class="ring ring-one"></div>
-            <div class="ring ring-two"></div>
-            <div class="ring ring-three"></div>
-            <div class="reactor-core"></div>
-        </div>
-
-    </div>
-
-    <p>ENERGY • INNOVATION • TECHNOLOGY</p>
-
+ <h2 class="title">ARC REACTOR</h2>
+ <p>POWERING THE FUTURE</p>
+ <div class="reactor-scene">
+  <div class="reactor">
+   <div class="ring r1"></div>
+   <div class="ring r2"></div>
+   <div class="ring r3"></div>
+   <div class="core"></div>
+  </div>
+ </div>
+ <p style="color:#aaa">ENERGY • INNOVATION • TECHNOLOGY</p>
 </section>
 
 <!-- PROJECTS -->
-
 <section id="projects">
-
-    <h2 class="title">MY TECHNOLOGY UNIVERSE</h2>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>J.A.R.V.I.S.</h3>
-            <p>
-                Personal artificial intelligence
-                assistant powered by Gemini AI.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>F.R.I.D.A.Y.</h3>
-            <p>
-                An intelligent digital assistant
-                concept for the next generation.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>AI INNOVATION</h3>
-            <p>
-                Exploring artificial intelligence,
-                coding and futuristic technology.
-            </p>
-        </div>
-
-    </div>
-
+ <h2 class="title">MY TECHNOLOGY UNIVERSE</h2>
+ <div class="cards">
+  <div class="card"><h3>J.A.R.V.I.S.</h3><p>Personal artificial intelligence assistant powered by Gemini AI.</p></div>
+  <div class="card"><h3>F.R.I.D.A.Y.</h3><p>An intelligent digital assistant concept for the next generation.</p></div>
+  <div class="card"><h3>AI INNOVATION</h3><p>Exploring artificial intelligence, coding and futuristic technology.</p></div>
+ </div>
 </section>
 
 <!-- JARVIS -->
-
 <section class="technology" id="jarvis">
-
-    <h2 class="title">J.A.R.V.I.S.</h2>
-
-    <p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
-
-    <p>
-        Your personal AI assistant.
-        Ask questions, explore ideas and
-        experience intelligent conversations.
-    </p>
-
-    <a href="javascript:void(0)" class="button"
-       onclick="toggleChat()">
-        TALK TO JARVIS
-    </a>
-
+ <h2 class="title">J.A.R.V.I.S.</h2>
+ <p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+ <p>Ask questions, explore ideas and experience intelligent conversations.</p>
+ <a href="javascript:void(0)" class="button" onclick="toggleChat()">TALK TO JARVIS</a>
 </section>
 
-<!-- FOOTER -->
-
 <footer>
-    <h3>ANIL STARK</h3>
-    <p>Created by Anil ❤️</p>
-    <p>INNOVATION NEVER STOPS.</p>
+ <h3>ANIL STARK</h3>
+ <p>Created by Anil ❤️</p>
+ <p>INNOVATION NEVER STOPS.</p>
 </footer>
 
-<!-- CHAT BUTTON -->
-
-<button class="chat-button"
-        onclick="toggleChat()"
-        aria-label="Open JARVIS chatbot">
-    J
+<!-- JARVIS FLOATING BUTTON -->
+<button type="button" class="chat-button" onclick="toggleChat()" aria-label="Open JARVIS">
+ J
 </button>
 
-<!-- CHAT WINDOW -->
-
+<!-- JARVIS CHAT WINDOW -->
 <div class="chat-box" id="chatBox">
+ <div class="chat-header">
+  <div>
+   J.A.R.V.I.S.
+   <div class="status">● SYSTEM ONLINE</div>
+  </div>
+  <button type="button" class="close-chat" onclick="toggleChat()">×</button>
+ </div>
 
-    <div class="chat-header">
+ <div class="chat-messages" id="messages">
+  <div class="message bot">Hello Sir! I am JARVIS. Welcome to Anil Stark Universe. How may I assist you today?</div>
+ </div>
 
-        <div>
-            J.A.R.V.I.S.
-            <div class="status">● SYSTEM ONLINE</div>
-        </div>
-
-        <button class="close-chat"
-                onclick="toggleChat()">×</button>
-
-    </div>
-
-    <div class="chat-messages" id="messages">
-
-        <div class="message bot">
-            Hello Sir! I am JARVIS.
-            Welcome to Anil Stark Universe.
-            How may I assist you today?
-        </div>
-
-    </div>
-
-    <div class="chat-input">
-
-        <input type="text"
-               id="userInput"
-               placeholder="Ask JARVIS anything..."
-               autocomplete="off">
-
-        <button id="sendButton" onclick="sendMessage()">
-            SEND
-        </button>
-
-    </div>
-
+ <div class="chat-input">
+  <input type="text" id="userInput" placeholder="Ask JARVIS anything..." autocomplete="off">
+  <button type="button" id="sendButton" onclick="sendMessage()">SEND</button>
+ </div>
 </div>
 
 <script>
-
 /* CINEMATIC INTRO */
-
-function enterWebsite() {
-    document.getElementById("intro").classList.add("hide");
+function enterWebsite(){
+ document.getElementById("intro").classList.add("hide");
 }
 
-/* =================================
-   ANIL STARK - JARVIS AI
-================================= */
-
-/* KEEPING YOUR ORIGINAL CLOUDFLARE URL */
-
+/* ORIGINAL CLOUDFLARE BACKEND URL - UNCHANGED */
 const JARVIS_API =
-    "https://stark-jarvis-ai.reddyanil9989.workers.dev";
-
-/* CONVERSATION MEMORY */
+ "https://stark-jarvis-ai.reddyanil9989.workers.dev";
 
 let conversationHistory = [];
-
 let isProcessing = false;
 
-/* OPEN AND CLOSE CHAT */
-
-function toggleChat() {
-
-    const chat = document.getElementById("chatBox");
-
-    chat.style.display =
-        chat.style.display === "block"
-        ? "none"
-        : "block";
-
-    if (chat.style.display === "block") {
-        document.getElementById("userInput").focus();
-    }
+/* OPEN / CLOSE CHAT */
+function toggleChat(){
+ const chat = document.getElementById("chatBox");
+ chat.style.display = chat.style.display === "block" ? "none" : "block";
+ if(chat.style.display === "block"){
+  document.getElementById("userInput").focus();
+ }
 }
 
 /* DISPLAY MESSAGES */
-
-function addMessage(text, type) {
-
-    const messages = document.getElementById("messages");
-
-    const message = document.createElement("div");
-
-    message.className = "message " + type;
-
-    message.textContent = text;
-
-    messages.appendChild(message);
-
-    messages.scrollTop = messages.scrollHeight;
+function addMessage(text,type){
+ const messages = document.getElementById("messages");
+ const message = document.createElement("div");
+ message.className = "message " + type;
+ message.textContent = text;
+ messages.appendChild(message);
+ messages.scrollTop = messages.scrollHeight;
 }
 
-/* SEND MESSAGE TO GEMINI AI */
+/* GEMINI AI CONNECTION */
+async function sendMessage(){
+ const input = document.getElementById("userInput");
+ const sendButton = document.getElementById("sendButton");
+ const question = input.value.trim();
 
-async function sendMessage() {
+ if(!question || isProcessing) return;
 
-    const input = document.getElementById("userInput");
+ if(question.length > 10000){
+  addMessage("Sir, please keep your message shorter.","bot");
+  return;
+ }
 
-    const sendButton = document.getElementById("sendButton");
+ addMessage(question,"user");
+ input.value = "";
+ isProcessing = true;
+ sendButton.disabled = true;
 
-    const question = input.value.trim();
+ const messages = document.getElementById("messages");
+ const typing = document.createElement("div");
+ typing.className = "typing";
+ typing.textContent = "JARVIS is thinking, Sir...";
+ messages.appendChild(typing);
+ messages.scrollTop = messages.scrollHeight;
 
-    if (!question || isProcessing) {
-        return;
-    }
+ const updatedHistory = [
+  ...conversationHistory,
+  {role:"user",text:question}
+ ].slice(-20);
 
-    if (question.length > 10000) {
+ try{
+  const response = await fetch(JARVIS_API,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({history:updatedHistory})
+  });
 
-        addMessage(
-            "Sir, please keep your message shorter.",
-            "bot"
-        );
+  const data = await response.json();
 
-        return;
-    }
+  if(!response.ok){
+   throw new Error(data.error || "AI server connection failed.");
+  }
 
-    if (
-        JARVIS_API === "YOUR_CLOUDFLARE_WORKER_URL"
-    ) {
+  if(!data.reply){
+   throw new Error("JARVIS did not receive an AI response.");
+  }
 
-        addMessage(
-            "Sir, my AI backend URL has not been configured yet.",
-            "bot"
-        );
+  conversationHistory = [
+   ...updatedHistory,
+   {role:"model",text:data.reply}
+  ].slice(-20);
 
-        return;
-    }
+  typing.remove();
+  addMessage(data.reply,"bot");
 
-    /* SHOW USER MESSAGE */
+ }catch(error){
+  typing.remove();
+  console.error("JARVIS ERROR:",error);
+  addMessage("I am experiencing a connection problem, Sir. "+error.message,"bot");
+ }finally{
+  isProcessing = false;
+  sendButton.disabled = false;
+  input.focus();
+ }
+}
 
-    addMessage(question, "user");
+/* ENTER KEY */
+document.getElementById("userInput").addEventListener("keydown",function(event){
+ if(event.key === "Enter"){
+  event.preventDefault();
+  sendMessage();
+ }
+});
+</script>
+</body>
+</html>
 
-    input.value = "";
-
-    isProcessing = true;
-
-    sendButton.disabled = true;
-
-    const messages = document.getElementById("messages");
-
-    const typing = document.createElement("div");
-
-    typing.className = "typing";
-
-    typing.textContent = "JARVIS is thinking, Sir...";
-
-    messages.appendChild(typing);
-
-    messages.scrollTop = messages.scrollHeight;
-
-    /* PREPARE CONVERSATION */
-
-    const updatedHistory = [
-        ...conversationHistory,
-        {
-            role: "user",
-            text: question
-        }
-    ].slice(-20);
-
-    try {
-
-        /* CONNECT TO CLOUDFLARE BACKEND */
-
-        const response = await fetch(JARVIS_API, {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                history: updatedHistory
-            })
-
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-
-            throw new Error(
-                data.error || "AI server connection failed."
-            );
-
-        }
-
-        if (!data.reply) {
-
-            throw new Error(
-                "JARVIS did not receive an AI response."
-            );
-
-        }
-
-        /* SAVE CONVERSATION */
-
-        conversationHistory = [
-            ...updatedHistory,
-            {
-                role: "model",
-                text: data.reply
-            }
-        ].slice(-20);
-
-        /* DISPLAY AI ANSWER */
-
-        typing.remove();
-
-        addMessage(data.reply, "bot");
-
-    }
-
-    catch (error) {
-
-        typing.remove();
-
-        console.error("JARVIS ERROR:", error);
-
-        addMessage(
-            "I am experiencing a connection problem, Sir. " +
-            error.message,
-            "bot"
-        );
-
-    }
-
-    finally {
-
-        isProcessing = false;
-
-        sendButton.disabled = false;
-
-        input.focus();
-
-    }
-    
