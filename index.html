@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TONY STARK | IRON MAN</title>
+
+<title>STARK INDUSTRIES | JARVIS</title>
 
 <style>
 * {
@@ -15,21 +16,23 @@
 }
 
 body {
-    background: #070707;
+    background: #05080e;
     color: white;
     font-family: Arial, sans-serif;
 }
 
+/* NAVBAR */
+
 header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(3,8,15,.97);
+    border-bottom: 1px solid #a83b16;
+    padding: 20px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 22px 7%;
-    background: #090909;
-    border-bottom: 1px solid #a83b16;
-    position: sticky;
-    top: 0;
-    z-index: 10;
 }
 
 .logo {
@@ -43,11 +46,14 @@ nav a {
     color: white;
     text-decoration: none;
     margin-left: 20px;
+    font-size: 13px;
 }
 
 nav a:hover {
     color: #ff5722;
 }
+
+/* HERO */
 
 .hero {
     min-height: 650px;
@@ -55,8 +61,8 @@ nav a:hover {
     align-items: center;
     padding: 70px 8%;
     background:
-    linear-gradient(90deg, #080808 5%, rgba(0,0,0,.65), transparent),
-    url("iron-man.jpg") center/cover;
+    linear-gradient(90deg,#05080e 5%,rgba(0,0,0,.65),transparent),
+    url("iron-man.jpg") center/cover no-repeat;
 }
 
 .hero-content {
@@ -66,10 +72,11 @@ nav a:hover {
 .hero small {
     color: #ff5722;
     letter-spacing: 5px;
+    font-weight: bold;
 }
 
 .hero h1 {
-    font-size: clamp(45px, 8vw, 85px);
+    font-size: clamp(45px,8vw,85px);
     color: #ff5722;
     margin: 25px 0;
     text-shadow: 0 0 25px #ff5722;
@@ -90,7 +97,15 @@ nav a:hover {
     text-decoration: none;
     font-weight: bold;
     border-radius: 5px;
+    transition: .3s;
 }
+
+.button:hover {
+    background: #ff8c42;
+    box-shadow: 0 0 20px #ff5722;
+}
+
+/* SECTIONS */
 
 section {
     padding: 80px 8%;
@@ -116,6 +131,8 @@ section {
     font-size: 17px;
 }
 
+/* ARC REACTOR */
+
 .arc {
     text-align: center;
 }
@@ -130,7 +147,7 @@ section {
     align-items: center;
     justify-content: center;
     color: #00d9ff;
-    font-size: 32px;
+    font-size: 27px;
     font-weight: bold;
     box-shadow: 0 0 30px #00d9ff,
                 inset 0 0 30px #00d9ff;
@@ -138,9 +155,15 @@ section {
 }
 
 @keyframes glow {
-    from { box-shadow: 0 0 15px #00d9ff; }
-    to { box-shadow: 0 0 45px #00d9ff; }
+    from {
+        box-shadow: 0 0 15px #00d9ff;
+    }
+    to {
+        box-shadow: 0 0 50px #00d9ff;
+    }
 }
+
+/* JARVIS SECTION */
 
 .technology {
     background: #101010;
@@ -152,6 +175,8 @@ section {
     line-height: 2;
 }
 
+/* FOOTER */
+
 footer {
     padding: 35px;
     text-align: center;
@@ -160,26 +185,180 @@ footer {
     line-height: 2;
 }
 
+/* JARVIS CHAT BUTTON */
+
+.chat-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 2px solid #00d9ff;
+    background: #061522;
+    color: #00d9ff;
+    font-size: 23px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px #00d9ff;
+    z-index: 1000;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 10px #00d9ff; }
+    50% { box-shadow: 0 0 30px #00d9ff; }
+    100% { box-shadow: 0 0 10px #00d9ff; }
+}
+
+/* CHAT WINDOW */
+
+.chat-box {
+    display: none;
+    position: fixed;
+    bottom: 110px;
+    right: 25px;
+    width: 350px;
+    max-width: calc(100vw - 30px);
+    height: 450px;
+    background: #071522;
+    border: 1px solid #00d9ff;
+    border-radius: 15px;
+    overflow: hidden;
+    z-index: 999;
+    box-shadow: 0 0 30px #00d9ff55;
+}
+
+.chat-header {
+    background: #07334a;
+    color: #00d9ff;
+    padding: 18px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status {
+    font-size: 10px;
+    color: #00ff99;
+    margin-top: 5px;
+}
+
+.close-chat {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.chat-messages {
+    height: 325px;
+    padding: 13px;
+    overflow-y: auto;
+}
+
+.message {
+    padding: 11px;
+    margin: 9px 0;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.bot {
+    background: #123047;
+    color: #00d9ff;
+    margin-right: 25px;
+}
+
+.user {
+    background: #174c60;
+    color: white;
+    text-align: right;
+    margin-left: 25px;
+}
+
+.chat-input {
+    display: flex;
+    padding: 10px;
+    gap: 6px;
+    border-top: 1px solid #16415a;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    background: #102536;
+    border: 1px solid #00d9ff;
+    color: white;
+    border-radius: 6px;
+    outline: none;
+}
+
+.chat-input button {
+    background: #00d9ff;
+    color: #00101a;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.chat-input button:hover {
+    background: white;
+}
+
+.typing {
+    color: #00d9ff;
+    font-size: 12px;
+    padding: 5px;
+}
+
+/* MOBILE */
+
 @media(max-width:650px) {
     header {
         flex-direction: column;
         gap: 18px;
     }
 
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
     nav a {
-        margin: 8px;
-        display: inline-block;
+        margin: 0;
     }
 
     .hero {
         min-height: 520px;
         background-position: 65% center;
     }
+
+    .chat-box {
+        right: 10px;
+        bottom: 95px;
+        width: calc(100% - 20px);
+    }
+
+    section {
+        padding: 60px 5%;
+    }
 }
 </style>
 </head>
 
 <body>
+
+<!-- NAVIGATION -->
 
 <header>
     <div class="logo">STARK INDUSTRIES</div>
@@ -192,6 +371,8 @@ footer {
     </nav>
 </header>
 
+<!-- HOME -->
+
 <div class="hero" id="home">
 
     <div class="hero-content">
@@ -201,10 +382,10 @@ footer {
         <h1>I AM IRON MAN.</h1>
 
         <p>
-            My name is Tony Stark.
-            I build technology, create the future
-            and protect the world.
-            Welcome to Stark Industries.
+            Welcome to Tony Stark's world.
+            Explore advanced technology,
+            artificial intelligence and
+            the legendary Iron Man legacy.
         </p>
 
         <a href="#about" class="button">
@@ -215,19 +396,23 @@ footer {
 
 </div>
 
+<!-- ABOUT -->
+
 <section class="about" id="about">
 
     <h2 class="title">TONY STARK</h2>
 
     <p>
-        Tony Stark is the genius inventor behind
-        the legendary Iron Man armor.
+        Tony Stark is the genius inventor
+        behind the legendary Iron Man armor.
         From advanced artificial intelligence
-        to powerful engineering,
-        he changed the future of technology.
+        to powerful engineering, he changed
+        the future of technology.
     </p>
 
 </section>
+
+<!-- ARC REACTOR -->
 
 <section class="arc" id="reactor">
 
@@ -240,10 +425,12 @@ footer {
     </div>
 
     <p style="color:#aaa">
-        Energy. Innovation. Technology.
+        ENERGY. INNOVATION. TECHNOLOGY.
     </p>
 
 </section>
+
+<!-- JARVIS -->
 
 <section class="technology" id="jarvis">
 
@@ -254,8 +441,8 @@ footer {
     </p>
 
     <p>
-        Welcome to Tony Stark's artificial
-        intelligence technology lab.
+        Your personal digital assistant
+        inspired by Tony Stark's technology.
     </p>
 
     <a href="#home" class="button">
@@ -269,6 +456,185 @@ footer {
     <p>Created by Anil ❤️</p>
     <p>Fan-made Iron Man demo website.</p>
 </footer>
+
+<!-- CHAT BUTTON -->
+
+<button class="chat-button"
+        onclick="toggleChat()"
+        aria-label="Open JARVIS chatbot">
+    J
+</button>
+
+<!-- CHAT WINDOW -->
+
+<div class="chat-box" id="chatBox">
+
+    <div class="chat-header">
+
+        <div>
+            J.A.R.V.I.S.
+            <div class="status">● SYSTEM ONLINE</div>
+        </div>
+
+        <button class="close-chat"
+                onclick="toggleChat()">×</button>
+
+    </div>
+
+    <div class="chat-messages" id="messages">
+
+        <div class="message bot">
+            Hello Sir! I am JARVIS.
+            Welcome to Stark Industries.
+            How may I assist you today?
+        </div>
+
+    </div>
+
+    <div class="chat-input">
+
+        <input type="text"
+               id="userInput"
+               placeholder="Ask JARVIS..."
+               autocomplete="off"
+               onkeydown="if(event.key==='Enter') sendMessage()">
+
+        <button onclick="sendMessage()">SEND</button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* OPEN AND CLOSE CHAT */
+
+function toggleChat() {
+
+    const chat = document.getElementById("chatBox");
+
+    chat.style.display =
+        chat.style.display === "block"
+        ? "none"
+        : "block";
+
+    if (chat.style.display === "block") {
+        document.getElementById("userInput").focus();
+    }
+}
+
+/* SAFE MESSAGE DISPLAY */
+
+function addMessage(text, type) {
+
+    const messages = document.getElementById("messages");
+
+    const message = document.createElement("div");
+
+    message.className = "message " + type;
+
+    message.textContent = text;
+
+    messages.appendChild(message);
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+/* JARVIS BRAIN - DEMO VERSION */
+
+function getJarvisReply(question) {
+
+    const q = question.toLowerCase();
+
+    if (q.includes("hello") || q.includes("hi")) {
+        return "Hello Sir! JARVIS is online and ready to assist you.";
+    }
+
+    if (q.includes("your name") || q.includes("who are you")) {
+        return "I am J.A.R.V.I.S., Just A Rather Very Intelligent System.";
+    }
+
+    if (q.includes("iron man") || q.includes("tony stark")) {
+        return "Tony Stark is a genius inventor, billionaire and the legendary Iron Man!";
+    }
+
+    if (q.includes("creator") || q.includes("owner")) {
+        return "My website creator is Anil, Sir!";
+    }
+
+    if (q.includes("arc reactor")) {
+        return "The Arc Reactor is Tony Stark's iconic fictional energy technology.";
+    }
+
+    if (q.includes("stark industries")) {
+        return "Welcome to Stark Industries! Innovation is our mission.";
+    }
+
+    if (q.includes("technology")) {
+        return "Technology is the future, Sir. Tony Stark proved that innovation can change the world.";
+    }
+
+    if (q.includes("how are you")) {
+        return "All systems are functioning perfectly, Sir!";
+    }
+
+    if (q.includes("help")) {
+        return "Of course Sir! You can ask me about Iron Man, Tony Stark, Arc Reactor and Stark Industries.";
+    }
+
+    if (q.includes("bye")) {
+        return "Goodbye Sir! JARVIS will be here whenever you need me.";
+    }
+
+    if (q.includes("thank")) {
+        return "You're welcome, Sir. Always happy to assist!";
+    }
+
+    if (q.includes("marvel")) {
+        return "Marvel created an incredible universe of superheroes. Iron Man is one of its most iconic heroes!";
+    }
+
+    return "Interesting question, Sir! My current demo knowledge is limited. I am ready for a future AI upgrade.";
+}
+
+/* SEND MESSAGE */
+
+function sendMessage() {
+
+    const input = document.getElementById("userInput");
+
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    addMessage(question, "user");
+
+    input.value = "";
+
+    const typing = document.createElement("div");
+
+    typing.className = "typing";
+
+    typing.textContent = "JARVIS is processing...";
+
+    const messages = document.getElementById("messages");
+
+    messages.appendChild(typing);
+
+    messages.scrollTop = messages.scrollHeight;
+
+    setTimeout(function() {
+
+        typing.remove();
+
+        const reply = getJarvisReply(question);
+
+        addMessage(reply, "bot");
+
+    }, 600);
+}
+
+</script>
 
 </body>
 </html>
