@@ -13,95 +13,19 @@ body{background:var(--dark);color:white;font-family:Arial,sans-serif;overflow-x:
 .stars{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 20%,#12314b55,transparent 60%);pointer-events:none}
 
 /* CREATOR LOGIN */
-.login-screen{
- position:fixed;
- inset:0;
- z-index:1000000;
- background:radial-gradient(circle at center,#102b42,#050914 65%);
- display:flex;
- justify-content:center;
- align-items:center;
- padding:20px;
-}
+.login-screen{position:fixed;inset:0;z-index:1000000;background:radial-gradient(circle at center,#102b42,#050914 65%);display:flex;justify-content:center;align-items:center;padding:20px}
 .login-screen.hide{display:none}
-.login-panel{
- width:100%;
- max-width:410px;
- padding:35px 28px;
- background:#071522;
- border:1px solid var(--blue);
- border-radius:16px;
- box-shadow:0 0 35px #00d9ff44;
- text-align:center;
-}
-.login-icon{
- width:90px;
- height:90px;
- margin:0 auto 20px;
- border:5px solid var(--blue);
- border-radius:50%;
- display:grid;
- place-items:center;
- color:var(--blue);
- font-size:35px;
- box-shadow:0 0 25px var(--blue);
- animation:pulse 2s infinite alternate;
-}
-.login-panel h1{
- color:var(--gold);
- font-size:27px;
- letter-spacing:3px;
- margin-bottom:10px;
-}
-.login-panel .subtitle{
- color:var(--blue);
- font-size:11px;
- letter-spacing:3px;
- margin-bottom:30px;
-}
-.login-panel label{
- display:block;
- text-align:left;
- color:#ccc;
- font-size:12px;
- margin:15px 0 8px;
- letter-spacing:1px;
-}
-.login-panel input{
- width:100%;
- padding:14px;
- background:#102536;
- color:white;
- border:1px solid #00d9ff66;
- border-radius:6px;
- outline:none;
- font-size:15px;
-}
+.login-panel{width:100%;max-width:410px;padding:35px 28px;background:#071522;border:1px solid var(--blue);border-radius:16px;box-shadow:0 0 35px #00d9ff44;text-align:center}
+.login-icon{width:90px;height:90px;margin:0 auto 20px;border:5px solid var(--blue);border-radius:50%;display:grid;place-items:center;color:var(--blue);font-size:35px;box-shadow:0 0 25px var(--blue);animation:pulse 2s infinite alternate}
+.login-panel h1{color:var(--gold);font-size:27px;letter-spacing:3px;margin-bottom:10px}
+.login-panel .subtitle{color:var(--blue);font-size:11px;letter-spacing:3px;margin-bottom:30px}
+.login-panel label{display:block;text-align:left;color:#ccc;font-size:12px;margin:15px 0 8px;letter-spacing:1px}
+.login-panel input{width:100%;padding:14px;background:#102536;color:white;border:1px solid #00d9ff66;border-radius:6px;outline:none;font-size:15px}
 .login-panel input:focus{border-color:var(--blue);box-shadow:0 0 10px #00d9ff55}
-.login-btn{
- width:100%;
- padding:15px;
- margin-top:25px;
- background:var(--blue);
- border:none;
- border-radius:5px;
- font-weight:bold;
- letter-spacing:2px;
- cursor:pointer;
-}
+.login-btn{width:100%;padding:15px;margin-top:25px;background:var(--blue);border:none;border-radius:5px;font-weight:bold;letter-spacing:2px;cursor:pointer}
 .login-btn:hover{background:var(--gold)}
-.login-error{
- color:#ff5555;
- font-size:13px;
- margin-top:15px;
- min-height:18px;
-}
-.login-footer{
- color:#778899;
- font-size:10px;
- margin-top:25px;
- letter-spacing:2px;
-}
+.login-error{color:#ff5555;font-size:13px;margin-top:15px;min-height:18px}
+.login-footer{color:#778899;font-size:10px;margin-top:25px;letter-spacing:2px}
 
 /* INTRO */
 .intro{position:fixed;inset:0;z-index:5000;background:#050914;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:1s}
@@ -153,54 +77,13 @@ section{padding:80px 8%}
 footer{text-align:center;background:#02060c;padding:35px;color:#aaa;line-height:2}
 footer h3{color:var(--gold);letter-spacing:3px}
 
-/* ALWAYS VISIBLE CHAT BUTTON */
-.chat-button{
- position:fixed!important;
- display:flex!important;
- align-items:center;
- justify-content:center;
- bottom:22px!important;
- right:22px!important;
- width:70px!important;
- height:70px!important;
- border-radius:50%;
- border:2px solid var(--blue);
- background:#061522;
- color:var(--blue);
- font-size:25px;
- font-weight:bold;
- cursor:pointer;
- box-shadow:0 0 20px var(--blue);
- z-index:999999!important;
- animation:chatPulse 2s infinite;
-}
+/* CHAT BUTTON */
+.chat-button{position:fixed!important;display:flex!important;align-items:center;justify-content:center;bottom:22px!important;right:22px!important;width:70px!important;height:70px!important;border-radius:50%;border:2px solid var(--blue);background:#061522;color:var(--blue);font-size:25px;font-weight:bold;cursor:pointer;box-shadow:0 0 20px var(--blue);z-index:999999!important;animation:chatPulse 2s infinite}
 @keyframes chatPulse{50%{box-shadow:0 0 40px var(--blue)}}
 
 /* CHAT WINDOW */
-.chat-box{
- display:none;
- position:fixed!important;
- bottom:105px!important;
- right:20px!important;
- width:380px;
- max-width:calc(100vw - 30px);
- height:500px;
- background:#071522;
- border:1px solid var(--blue);
- border-radius:15px;
- overflow:hidden;
- z-index:999998!important;
- box-shadow:0 0 35px #00d9ff66;
-}
-.chat-header{
- background:#07334a;
- color:var(--blue);
- padding:17px;
- font-weight:bold;
- display:flex;
- align-items:center;
- justify-content:space-between;
-}
+.chat-box{display:none;position:fixed!important;bottom:105px!important;right:20px!important;width:380px;max-width:calc(100vw - 30px);height:500px;background:#071522;border:1px solid var(--blue);border-radius:15px;overflow:hidden;z-index:999998!important;box-shadow:0 0 35px #00d9ff66}
+.chat-header{background:#07334a;color:var(--blue);padding:17px;font-weight:bold;display:flex;align-items:center;justify-content:space-between}
 .status{color:#00ff99;font-size:11px;margin-top:5px}
 .close-chat{background:transparent;border:0;color:white;font-size:26px;cursor:pointer}
 .chat-messages{height:375px;padding:13px;overflow-y:auto}
@@ -210,31 +93,11 @@ footer h3{color:var(--gold);letter-spacing:3px}
 .typing{color:var(--blue);font-size:12px;padding:8px}
 .chat-input{display:flex;gap:6px;padding:10px;border-top:1px solid #16415a}
 .chat-input input{flex:1;min-width:0;padding:12px;background:#102536;border:1px solid var(--blue);color:white;border-radius:6px;outline:none}
-.chat-input button{background:var(--blue);color:#00101a;border:0;padding:10px 14px;border-radius:6px;font-weight:bold;cursor:pointer}
+.chat-input button{background:var(--blue);color:#00101a;border:0;padding:10px 12px;border-radius:6px;font-weight:bold;cursor:pointer}
 .chat-input button:disabled{opacity:.5;cursor:not-allowed}
-
-/* VOICE BUTTON */
-.voice-button{
- background:#102536!important;
- color:var(--blue)!important;
- border:1px solid var(--blue)!important;
- font-size:19px;
- padding:9px 12px!important;
- border-radius:6px;
- cursor:pointer;
-}
-.voice-button.listening{
- background:#b51d2a!important;
- color:white!important;
- border-color:#ff5555!important;
- animation:chatPulse 1s infinite;
-}
-.voice-status{
- color:#00ff99;
- font-size:11px;
- padding:0 12px 7px;
- display:none;
-}
+.voice-button{background:#102536!important;color:var(--blue)!important;border:1px solid var(--blue)!important;font-size:19px;padding:9px 12px!important;border-radius:6px;cursor:pointer}
+.voice-button.listening{background:#b51d2a!important;color:white!important;border-color:#ff5555!important;animation:chatPulse 1s infinite}
+.voice-status{color:#00ff99;font-size:11px;padding:0 12px 7px;display:none}
 .voice-status.active{display:block}
 
 @media(max-width:800px){
@@ -247,6 +110,9 @@ footer h3{color:var(--gold);letter-spacing:3px}
 @media(max-width:450px){
  .chat-box{right:10px!important;bottom:100px!important;width:calc(100vw - 20px);height:480px}
  .chat-messages{height:355px}
+ .chat-input{gap:4px;padding:7px}
+ .chat-input input{padding:10px;font-size:12px}
+ .chat-input button{padding:9px}
 }
 </style>
 </head>
@@ -260,36 +126,23 @@ footer h3{color:var(--gold);letter-spacing:3px}
   <div class="login-icon">⚡</div>
   <h1>STARK INDUSTRIES</h1>
   <p class="subtitle">CREATOR AUTHENTICATION</p>
-
   <form id="loginForm">
    <label for="creatorName">CREATOR ID</label>
-   <input type="text" id="creatorName"
-    placeholder="Enter creator name"
-    autocomplete="username" required>
-
+   <input type="text" id="creatorName" placeholder="Enter creator name" autocomplete="username" required>
    <label for="creatorPassword">PASSWORD</label>
-   <input type="password" id="creatorPassword"
-    placeholder="Enter secret password"
-    autocomplete="current-password" required>
-
-   <button type="submit" class="login-btn">
-    AUTHENTICATE CREATOR
-   </button>
+   <input type="password" id="creatorPassword" placeholder="Enter secret password" autocomplete="current-password" required>
+   <button type="submit" class="login-btn">AUTHENTICATE CREATOR</button>
   </form>
-
   <div class="login-error" id="loginError"></div>
   <div class="login-footer">J.A.R.V.I.S. SECURITY SYSTEM</div>
  </div>
 </div>
 
-<!-- ORIGINAL INTRO -->
+<!-- INTRO -->
 <div class="intro" id="intro">
  <div class="reactor-scene">
   <div class="reactor">
-   <div class="ring r1"></div>
-   <div class="ring r2"></div>
-   <div class="ring r3"></div>
-   <div class="core"></div>
+   <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core"></div>
   </div>
  </div>
  <h1>ANIL STARK</h1>
@@ -297,19 +150,13 @@ footer h3{color:var(--gold);letter-spacing:3px}
  <button onclick="enterWebsite()">INITIALIZE SYSTEM</button>
 </div>
 
-<!-- NAVIGATION -->
 <header>
  <div class="logo">ANIL STARK</div>
  <nav>
-  <a href="#home">HOME</a>
-  <a href="#about">ABOUT</a>
-  <a href="#reactor">REACTOR</a>
-  <a href="#projects">PROJECTS</a>
-  <a href="#jarvis">JARVIS</a>
+  <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#reactor">REACTOR</a><a href="#projects">PROJECTS</a><a href="#jarvis">JARVIS</a>
  </nav>
 </header>
 
-<!-- HOME -->
 <div class="hero" id="home">
  <div class="hero-content">
   <small>ARTIFICIAL INTELLIGENCE • INNOVATION</small>
@@ -319,36 +166,27 @@ footer h3{color:var(--gold);letter-spacing:3px}
  </div>
  <div class="reactor-scene">
   <div class="reactor">
-   <div class="ring r1"></div>
-   <div class="ring r2"></div>
-   <div class="ring r3"></div>
-   <div class="core"></div>
+   <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core"></div>
   </div>
  </div>
 </div>
 
-<!-- ABOUT -->
 <section class="about" id="about">
  <h2 class="title">ABOUT ANIL STARK</h2>
  <p>Welcome to my personal technology universe. I am passionate about artificial intelligence, software development, innovation and building futuristic projects. This platform represents my journey towards creating something extraordinary.</p>
 </section>
 
-<!-- REACTOR -->
 <section class="arc" id="reactor">
  <h2 class="title">ARC REACTOR</h2>
  <p>POWERING THE FUTURE</p>
  <div class="reactor-scene">
   <div class="reactor">
-   <div class="ring r1"></div>
-   <div class="ring r2"></div>
-   <div class="ring r3"></div>
-   <div class="core"></div>
+   <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core"></div>
   </div>
  </div>
  <p style="color:#aaa">ENERGY • INNOVATION • TECHNOLOGY</p>
 </section>
 
-<!-- PROJECTS -->
 <section id="projects">
  <h2 class="title">MY TECHNOLOGY UNIVERSE</h2>
  <div class="cards">
@@ -358,7 +196,6 @@ footer h3{color:var(--gold);letter-spacing:3px}
  </div>
 </section>
 
-<!-- JARVIS -->
 <section class="technology" id="jarvis">
  <h2 class="title">J.A.R.V.I.S.</h2>
  <p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
@@ -372,47 +209,33 @@ footer h3{color:var(--gold);letter-spacing:3px}
  <p>INNOVATION NEVER STOPS.</p>
 </footer>
 
-<!-- JARVIS FLOATING BUTTON -->
-<button type="button" class="chat-button" onclick="toggleChat()" aria-label="Open JARVIS">
- J
-</button>
+<!-- FLOATING CHAT BUTTON -->
+<button type="button" class="chat-button" onclick="toggleChat()" aria-label="Open JARVIS">J</button>
 
-<!-- JARVIS CHAT WINDOW -->
+<!-- CHAT WINDOW -->
 <div class="chat-box" id="chatBox">
  <div class="chat-header">
-  <div>
-   J.A.R.V.I.S.
-   <div class="status">● SYSTEM ONLINE</div>
-  </div>
+  <div>J.A.R.V.I.S.<div class="status">● SYSTEM ONLINE</div></div>
   <button type="button" class="close-chat" onclick="toggleChat()">×</button>
  </div>
 
- <div class="chat-messages" id="messages">
-  <div class="message bot">Hello Sir! I am JARVIS. Welcome to Anil Stark Universe. How may I assist you today?</div>
- </div>
+ <div class="chat-messages" id="messages"></div>
 
- <div class="voice-status" id="voiceStatus">
-  Listening, Sir...
- </div>
+ <div class="voice-status" id="voiceStatus">Listening, Sir...</div>
 
  <div class="chat-input">
-  <button type="button" class="voice-button"
-   id="voiceButton" onclick="startVoiceRecognition()"
-   title="Speak to JARVIS" aria-label="Voice recognition">🎤</button>
-
-  <input type="text" id="userInput"
-   placeholder="Ask JARVIS anything..." autocomplete="off">
-
+  <button type="button" class="voice-button" id="voiceButton" onclick="startVoiceRecognition()" title="Speak to JARVIS">🎤</button>
+  <input type="text" id="userInput" placeholder="Ask JARVIS anything..." autocomplete="off">
   <button type="button" id="sendButton" onclick="sendMessage()">SEND</button>
+  <button type="button" class="voice-button" onclick="stopJarvisVoice()" title="Stop speaking">🔇</button>
  </div>
 </div>
 
 <script>
 /* =====================================
-   CREATOR LOGIN SETTINGS
+   CREATOR LOGIN
 ===================================== */
 
-// Change this password to your own secret password.
 const CREATOR_ID = "ANIL REDDY";
 const CREATOR_PASSWORD = "Anilstark@143";
 
@@ -423,13 +246,9 @@ document.getElementById("loginForm").addEventListener("submit",function(event){
  const enteredPassword = document.getElementById("creatorPassword").value;
  const error = document.getElementById("loginError");
 
- if(
-  enteredName.toUpperCase() === CREATOR_ID &&
-  enteredPassword === CREATOR_PASSWORD
- ){
+ if(enteredName.toUpperCase() === CREATOR_ID && enteredPassword === CREATOR_PASSWORD){
   error.textContent = "";
   document.getElementById("loginScreen").classList.add("hide");
-  document.body.style.overflowX = "hidden";
   document.getElementById("intro").style.display = "flex";
  }else{
   error.textContent = "ACCESS DENIED! Invalid Creator ID or Password.";
@@ -437,19 +256,67 @@ document.getElementById("loginForm").addEventListener("submit",function(event){
  }
 });
 
-/* CINEMATIC INTRO */
 function enterWebsite(){
  document.getElementById("intro").classList.add("hide");
 }
 
-/* ORIGINAL CLOUDFLARE BACKEND URL - UNCHANGED */
-const JARVIS_API =
- "https://stark-jarvis-ai.reddyanil9989.workers.dev";
+/* =====================================
+   JARVIS BACKEND
+===================================== */
+
+const JARVIS_API = "https://stark-jarvis-ai.reddyanil9989.workers.dev";
+
+/* =====================================
+   PERMANENT BROWSER CHAT MEMORY
+===================================== */
+
+const MEMORY_KEY = "ANIL_STARK_JARVIS_MEMORY_V3";
 
 let conversationHistory = [];
 let isProcessing = false;
 
-/* OPEN / CLOSE CHAT */
+function saveMemory(){
+ try{
+  localStorage.setItem(MEMORY_KEY,JSON.stringify(conversationHistory));
+ }catch(error){
+  console.error("Memory save error:",error);
+ }
+}
+
+function loadMemory(){
+ try{
+  const saved = localStorage.getItem(MEMORY_KEY);
+  if(saved){
+   const parsed = JSON.parse(saved);
+   if(Array.isArray(parsed)){
+    conversationHistory = parsed.filter(item =>
+     item && (item.role === "user" || item.role === "model") &&
+     typeof item.text === "string"
+    );
+   }
+  }
+ }catch(error){
+  console.error("Memory load error:",error);
+  conversationHistory = [];
+ }
+
+ const messages = document.getElementById("messages");
+ messages.innerHTML = "";
+
+ if(conversationHistory.length){
+  conversationHistory.forEach(item=>{
+   addMessage(item.text,item.role === "user" ? "user" : "bot");
+  });
+  addMessage("Welcome back, Sir. I have restored our saved conversation history.","bot");
+ }else{
+  addMessage("Hello Sir! I am JARVIS. Welcome to Anil Stark Universe. How may I assist you today?","bot");
+ }
+}
+
+/* =====================================
+   CHAT FUNCTIONS
+===================================== */
+
 function toggleChat(){
  const chat = document.getElementById("chatBox");
  chat.style.display = chat.style.display === "block" ? "none" : "block";
@@ -459,7 +326,6 @@ function toggleChat(){
  }
 }
 
-/* DISPLAY MESSAGES */
 function addMessage(text,type){
  const messages = document.getElementById("messages");
  const message = document.createElement("div");
@@ -469,7 +335,16 @@ function addMessage(text,type){
  messages.scrollTop = messages.scrollHeight;
 }
 
-/* GEMINI AI CONNECTION - ORIGINAL */
+/* Retrieve recent conversation context.
+   Full history remains saved in localStorage. */
+function getHistoryForAI(){
+ return conversationHistory.slice(-20);
+}
+
+/* =====================================
+   GEMINI AI CONNECTION
+===================================== */
+
 async function sendMessage(){
  const input = document.getElementById("userInput");
  const sendButton = document.getElementById("sendButton");
@@ -482,7 +357,13 @@ async function sendMessage(){
   return;
  }
 
+ stopJarvisVoice();
+
  addMessage(question,"user");
+
+ conversationHistory.push({role:"user",text:question});
+ saveMemory();
+
  input.value = "";
  isProcessing = true;
  sendButton.disabled = true;
@@ -494,19 +375,21 @@ async function sendMessage(){
  messages.appendChild(typing);
  messages.scrollTop = messages.scrollHeight;
 
- const updatedHistory = [
-  ...conversationHistory,
-  {role:"user",text:question}
- ].slice(-20);
-
  try{
+  const updatedHistory = getHistoryForAI();
+
   const response = await fetch(JARVIS_API,{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({history:updatedHistory})
   });
 
-  const data = await response.json();
+  let data;
+  try{
+   data = await response.json();
+  }catch{
+   throw new Error("Invalid response from AI server.");
+  }
 
   if(!response.ok){
    throw new Error(data.error || "AI server connection failed.");
@@ -516,13 +399,14 @@ async function sendMessage(){
    throw new Error("JARVIS did not receive an AI response.");
   }
 
-  conversationHistory = [
-   ...updatedHistory,
-   {role:"model",text:data.reply}
-  ].slice(-20);
+  conversationHistory.push({role:"model",text:data.reply});
+  saveMemory();
 
   typing.remove();
   addMessage(data.reply,"bot");
+
+  // Automatically speak every JARVIS response.
+  speakJarvis(data.reply);
 
  }catch(error){
   typing.remove();
@@ -536,7 +420,90 @@ async function sendMessage(){
 }
 
 /* =====================================
-   JARVIS VOICE RECOGNITION
+   JARVIS INDIAN VOICE SYSTEM
+===================================== */
+
+let availableVoices = [];
+
+function loadVoices(){
+ if(!("speechSynthesis" in window)) return;
+ availableVoices = window.speechSynthesis.getVoices();
+}
+
+if("speechSynthesis" in window){
+ loadVoices();
+ window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function chooseIndianVoice(){
+ if(!availableVoices.length) loadVoices();
+
+ // Prefer Indian English voices.
+ let voice = availableVoices.find(v =>
+  /^en-IN$/i.test(v.lang) && /male|ravi|heera|arjun/i.test(v.name)
+ );
+
+ if(!voice){
+  voice = availableVoices.find(v => /^en-IN$/i.test(v.lang));
+ }
+
+ if(!voice){
+  voice = availableVoices.find(v => /^te-IN$/i.test(v.lang));
+ }
+
+ if(!voice){
+  voice = availableVoices.find(v => /^en-GB$/i.test(v.lang));
+ }
+
+ return voice || availableVoices.find(v => /^en/i.test(v.lang)) || null;
+}
+
+function cleanSpeechText(text){
+ return String(text)
+  .replace(/```[\s\S]*?```/g," Code block omitted. ")
+  .replace(/`([^`]+)`/g,"$1")
+  .replace(/https?:\/\/\S+/g," link ")
+  .replace(/[*_#>]/g,"")
+  .replace(/\s+/g," ")
+  .trim();
+}
+
+function speakJarvis(text){
+ if(!("speechSynthesis" in window)){
+  console.warn("Speech synthesis not supported.");
+  return;
+ }
+
+ stopJarvisVoice();
+
+ const cleanText = cleanSpeechText(text);
+ if(!cleanText) return;
+
+ const utterance = new SpeechSynthesisUtterance(cleanText);
+ const voice = chooseIndianVoice();
+
+ if(voice){
+  utterance.voice = voice;
+  utterance.lang = voice.lang;
+ }else{
+  utterance.lang = "en-IN";
+ }
+
+ utterance.rate = 0.93;
+ utterance.pitch = 0.92;
+ utterance.volume = 1;
+
+ window.speechSynthesis.speak(utterance);
+}
+
+function stopJarvisVoice(){
+ if("speechSynthesis" in window){
+  window.speechSynthesis.cancel();
+ }
+}
+
+/* =====================================
+   VOICE-TO-VOICE RECOGNITION
 ===================================== */
 
 const SpeechRecognition =
@@ -548,10 +515,7 @@ let isListening = false;
 function startVoiceRecognition(){
 
  if(!SpeechRecognition){
-  addMessage(
-   "Sir, voice recognition is not supported in this browser. Please use Google Chrome.",
-   "bot"
-  );
+  addMessage("Sir, voice recognition is not supported in this browser. Please use Google Chrome.","bot");
   return;
  }
 
@@ -560,9 +524,12 @@ function startVoiceRecognition(){
   return;
  }
 
+ stopJarvisVoice();
+
  recognition = new SpeechRecognition();
 
- // Change to "te-IN" for Telugu-only recognition.
+ // Indian English recognition.
+ // Change to te-IN if you want Telugu-only recognition.
  recognition.lang = "en-IN";
 
  recognition.continuous = false;
@@ -581,9 +548,15 @@ function startVoiceRecognition(){
  };
 
  recognition.onresult = function(event){
-  const transcript = event.results[0][0].transcript;
+  const transcript = event.results[0][0].transcript.trim();
+
   document.getElementById("userInput").value = transcript;
-  voiceStatus.textContent = "Voice captured successfully, Sir.";
+  voiceStatus.textContent = "I heard: " + transcript;
+
+  // Automatically send the recognized question to Gemini.
+  setTimeout(function(){
+   sendMessage();
+  },300);
  };
 
  recognition.onerror = function(event){
@@ -603,7 +576,7 @@ function startVoiceRecognition(){
 
   setTimeout(function(){
    voiceStatus.classList.remove("active");
-  },2500);
+  },3500);
  };
 
  try{
@@ -616,13 +589,19 @@ function startVoiceRecognition(){
  }
 }
 
-/* ENTER KEY */
+/* =====================================
+   ENTER KEY + STARTUP
+===================================== */
+
 document.getElementById("userInput").addEventListener("keydown",function(event){
  if(event.key === "Enter"){
   event.preventDefault();
   sendMessage();
  }
 });
+
+loadMemory();
 </script>
+
 </body>
 </html>
